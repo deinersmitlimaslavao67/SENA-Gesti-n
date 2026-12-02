@@ -1129,6 +1129,38 @@ textarea.form-control {
   color: #ffffff;
 }
 
+.http-test-404-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--warning);
+  background: var(--warning-soft);
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.http-test-404-btn:hover:not(:disabled) {
+  background: var(--warning);
+  border-color: var(--warning);
+  color: #ffffff;
+}
+
+.http-test-404-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.http-test-404-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
 /* ===== Activity Logs Page ===== */
 .logs-summary-grid {
   display: grid;

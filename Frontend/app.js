@@ -408,6 +408,43 @@ const activityLogger = {
 };
 
 /**
+ * Ejecuta una consulta GET segura hacia un recurso inexistente para demostrar
+ * una respuesta 404 Not Found real del servidor sin modificar datos ni bloquearlo.
+ */
+async function simulateSafe404(triggerBtn = null) {
+  const page = document.body.dataset.page;
+  const targetEntity =
+    page && ENTITY_CONFIGS[page] ? page : "programas";
+  const fakeId = "recurso-inexistente-404";
+
+  if (triggerBtn) triggerBtn.disabled = true;
+  try {
+    await api.getById(targetEntity, fakeId);
+  } catch (err) {
+    if (err instanceof ApiError) {
+      setApiStatus(true);
+      showHttpFeedback({
+        method: err.method || "GET",
+        status: err.status,
+        statusText: err.statusText,
+        endpoint: err.endpoint,
+        message: `Simulación segura de error ${formatHttpStatus(err.status, err.statusText)}: el recurso solicitado no existe.`,
+      });
+    } else {
+      setApiStatus(false);
+      reportHttpError(
+        err,
+        "GET",
+        `/${targetEntity}/${fakeId}`,
+        "simular error 404",
+      );
+    }
+  } finally {
+    if (triggerBtn) triggerBtn.disabled = false;
+  }
+}
+
+/**
  * Muestra y actualiza la barra dinámica de retroalimentación HTTP en la interfaz
  * de cualquier módulo, junto con la notificación toast correspondiente y el
  * registro automático en el log de actividad.
@@ -471,6 +508,13 @@ function showHttpFeedback({
           <span>Consultar (GET)</span>
         </button>`
       : "";
+    const test404BtnHtml =
+      document.body.dataset.page !== "logs"
+        ? `<button type="button" class="http-test-404-btn" id="http-test-404-btn" title="Realizar una consulta GET segura a un recurso inexistente (404 Not Found)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Simular 404</span>
+          </button>`
+        : "";
     const logsLinkHtml =
       document.body.dataset.page !== "logs"
         ? `<a href="logs.html" class="http-logs-link" title="Ver historial completo de logs">Ver logs</a>`
@@ -486,6 +530,7 @@ function showHttpFeedback({
         ${endpoint ? `<span class="http-endpoint">${escapeHtml(endpoint)}</span>` : ""}
         <span class="http-time">${escapeHtml(timeStr)}</span>
         ${refreshBtnHtml}
+        ${test404BtnHtml}
         ${logsLinkHtml}
       </div>
     `;
@@ -497,6 +542,10 @@ function showHttpFeedback({
     const refreshBtn = banner.querySelector("#http-refresh-btn");
     if (refreshBtn && activeHttpRefreshHandler) {
       refreshBtn.addEventListener("click", () => activeHttpRefreshHandler());
+    }
+    const test404Btn = banner.querySelector("#http-test-404-btn");
+    if (test404Btn) {
+      test404Btn.addEventListener("click", () => simulateSafe404(test404Btn));
     }
   }
 

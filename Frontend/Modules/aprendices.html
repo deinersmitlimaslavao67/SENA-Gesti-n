@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cursos — SENA Gestión CRUD</title>
+  <title>Aprendices — SENA Gestión CRUD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body data-page="cursos">
+<body data-page="aprendices">
   <div class="app-layout">
     <aside class="sidebar" id="sidebar"></aside>
 
@@ -20,8 +20,8 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <div>
-            <h1 class="page-title">Gestión de Cursos</h1>
-            <p class="page-subtitle">Administra cursos, carga horaria y asignación de instructores</p>
+            <h1 class="page-title">Gestión de Aprendices</h1>
+            <p class="page-subtitle">Administra la información personal y estado de los aprendices</p>
           </div>
         </div>
         <div class="topbar-actions">
@@ -37,42 +37,55 @@
         <div class="crud-grid">
           <section class="card form-card" id="form-card">
             <div class="card-header">
-              <h2 class="card-title" id="form-title">Nuevo curso</h2>
+              <h2 class="card-title" id="form-title">Nuevo aprendiz</h2>
               <span class="edit-badge">Editando</span>
             </div>
             <div class="card-body">
               <form id="entity-form" class="entity-form">
                 <div class="form-group">
-                  <label for="nombre">Nombre del curso <span class="req">*</span></label>
-                  <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ej. Fundamentos de Java" required>
-                </div>
-
-                <div class="form-group">
-                  <label for="descripcion">Descripción <span class="req">*</span></label>
-                  <textarea id="descripcion" name="descripcion" class="form-control" placeholder="Breve descripción de los contenidos del curso..." required></textarea>
+                  <label for="documento">Documento de identidad <span class="req">*</span></label>
+                  <input type="text" id="documento" name="documento" class="form-control" placeholder="Ej. 1001234567" inputmode="numeric" minlength="6" maxlength="15" pattern="[0-9]+" title="Solo números (6 a 15 dígitos)" required>
                 </div>
 
                 <div class="form-row">
                   <div class="form-group">
-                    <label for="horas">Intensidad (horas) <span class="req">*</span></label>
-                    <input type="number" id="horas" name="horas" class="form-control" min="1" max="1000" placeholder="60" required>
+                    <label for="nombres">Nombres <span class="req">*</span></label>
+                    <input type="text" id="nombres" name="nombres" class="form-control" placeholder="Ej. Juan David" minlength="2" maxlength="50" required>
                   </div>
                   <div class="form-group">
-                    <label for="estado">Estado <span class="req">*</span></label>
-                    <select id="estado" name="estado" class="form-control" required>
-                      <option value="Disponible">Disponible</option>
-                      <option value="En curso">En curso</option>
-                      <option value="Finalizado">Finalizado</option>
-                      <option value="Inactivo">Inactivo</option>
-                    </select>
+                    <label for="apellidos">Apellidos <span class="req">*</span></label>
+                    <input type="text" id="apellidos" name="apellidos" class="form-control" placeholder="Ej. Pérez López" minlength="2" maxlength="50" required>
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="instructorId">Instructor asignado <span class="req">*</span></label>
-                  <select id="instructorId" name="instructorId" class="form-control" required>
-                    <option value="">Cargando instructores...</option>
-                  </select>
+                  <label for="correo">Correo electrónico <span class="req">*</span></label>
+                  <input type="email" id="correo" name="correo" class="form-control" placeholder="correo@ejemplo.com" maxlength="100" required>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="telefono">Teléfono <span class="req">*</span></label>
+                    <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="3001234567" inputmode="numeric" minlength="7" maxlength="15" pattern="[0-9]+" title="Solo números (7 a 15 dígitos)" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de nacimiento <span class="req">*</span></label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="form-control" min="1940-01-01" max="2026-12-31" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ciudad">Ciudad <span class="req">*</span></label>
+                    <input type="text" id="ciudad" name="ciudad" class="form-control" placeholder="Ej. Neiva" minlength="2" maxlength="40" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="estado">Estado <span class="req">*</span></label>
+                    <select id="estado" name="estado" class="form-control" required>
+                      <option value="Activo">Activo</option>
+                      <option value="Inactivo">Inactivo</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div class="form-actions">
@@ -85,11 +98,11 @@
 
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title">Listado de Cursos</h2>
+              <h2 class="card-title">Listado de Aprendices</h2>
               <div class="table-toolbar">
                 <div class="search-box">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <input type="search" id="search-input" placeholder="Buscar por nombre, instructor o estado...">
+                  <input type="search" id="search-input" maxlength="80" placeholder="Buscar por nombre, documento o ciudad...">
                 </div>
               </div>
             </div>
@@ -97,9 +110,10 @@
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Curso</th>
-                    <th>Horas</th>
-                    <th>Instructor</th>
+                    <th>Aprendiz</th>
+                    <th>Contacto</th>
+                    <th>Ciudad</th>
+                    <th>Nacimiento</th>
                     <th>Estado</th>
                     <th style="text-align: right;">Acciones</th>
                   </tr>
@@ -113,6 +127,13 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/logger.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/entities.js"></script>
+  <script src="../js/validators.js"></script>
+  <script src="../js/crud.js"></script>
+  <script src="../js/main.js"></script>
 </body>
 </html>

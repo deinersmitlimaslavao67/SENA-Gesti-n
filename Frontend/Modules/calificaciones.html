@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Instructores — SENA Gestión CRUD</title>
+  <title>Calificaciones — SENA Gestión CRUD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body data-page="instructores">
+<body data-page="calificaciones">
   <div class="app-layout">
     <aside class="sidebar" id="sidebar"></aside>
 
@@ -20,8 +20,8 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <div>
-            <h1 class="page-title">Gestión de Instructores</h1>
-            <p class="page-subtitle">Registra docentes, sus especialidades y disponibilidad</p>
+            <h1 class="page-title">Gestión de Calificaciones</h1>
+            <p class="page-subtitle">Registra notas, observaciones y fechas de evaluación por matrícula</p>
           </div>
         </div>
         <div class="topbar-actions">
@@ -37,43 +37,32 @@
         <div class="crud-grid">
           <section class="card form-card" id="form-card">
             <div class="card-header">
-              <h2 class="card-title" id="form-title">Nuevo instructor</h2>
+              <h2 class="card-title" id="form-title">Nueva calificación</h2>
               <span class="edit-badge">Editando</span>
             </div>
             <div class="card-body">
               <form id="entity-form" class="entity-form">
                 <div class="form-group">
-                  <label for="documento">Documento de identidad <span class="req">*</span></label>
-                  <input type="text" id="documento" name="documento" class="form-control" placeholder="Ej. 12345678" required>
+                  <label for="matriculaId">Matrícula (Aprendiz · Curso) <span class="req">*</span></label>
+                  <select id="matriculaId" name="matriculaId" class="form-control" required>
+                    <option value="">Cargando matrículas...</option>
+                  </select>
                 </div>
 
                 <div class="form-row">
                   <div class="form-group">
-                    <label for="nombres">Nombres <span class="req">*</span></label>
-                    <input type="text" id="nombres" name="nombres" class="form-control" placeholder="Ej. Carlos" required>
+                    <label for="nota">Nota (0.0 – 5.0) <span class="req">*</span></label>
+                    <input type="number" id="nota" name="nota" class="form-control" min="0" max="5" step="0.1" placeholder="Ej. 4.5" required>
                   </div>
                   <div class="form-group">
-                    <label for="apellidos">Apellidos <span class="req">*</span></label>
-                    <input type="text" id="apellidos" name="apellidos" class="form-control" placeholder="Ej. Ramírez" required>
+                    <label for="fecha">Fecha de evaluación <span class="req">*</span></label>
+                    <input type="date" id="fecha" name="fecha" class="form-control" min="2020-01-01" max="2030-12-31" required>
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="correo">Correo electrónico <span class="req">*</span></label>
-                  <input type="email" id="correo" name="correo" class="form-control" placeholder="instructor@ejemplo.com" required>
-                </div>
-
-                <div class="form-group">
-                  <label for="especialidad">Especialidad <span class="req">*</span></label>
-                  <input type="text" id="especialidad" name="especialidad" class="form-control" placeholder="Ej. Desarrollo de Software" required>
-                </div>
-
-                <div class="toggle-wrapper">
-                  <span class="toggle-label">Instructor activo</span>
-                  <label class="switch">
-                    <input type="checkbox" id="estado" name="estado" checked>
-                    <span class="slider"></span>
-                  </label>
+                  <label for="observacion">Observación <span class="req">*</span></label>
+                  <textarea id="observacion" name="observacion" class="form-control" placeholder="Ej. Excelente desempeño en las prácticas..." minlength="5" maxlength="200" required></textarea>
                 </div>
 
                 <div class="form-actions">
@@ -86,11 +75,11 @@
 
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title">Listado de Instructores</h2>
+              <h2 class="card-title">Listado de Calificaciones</h2>
               <div class="table-toolbar">
                 <div class="search-box">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <input type="search" id="search-input" placeholder="Buscar por nombre, documento o especialidad...">
+                  <input type="search" id="search-input" maxlength="80" placeholder="Buscar por aprendiz, curso u observación...">
                 </div>
               </div>
             </div>
@@ -98,10 +87,10 @@
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Instructor</th>
-                    <th>Correo</th>
-                    <th>Especialidad</th>
-                    <th>Estado</th>
+                    <th>Matrícula (Aprendiz / Curso)</th>
+                    <th>Nota</th>
+                    <th>Observación</th>
+                    <th>Fecha</th>
                     <th style="text-align: right;">Acciones</th>
                   </tr>
                 </thead>
@@ -114,6 +103,13 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/logger.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/entities.js"></script>
+  <script src="../js/validators.js"></script>
+  <script src="../js/crud.js"></script>
+  <script src="../js/main.js"></script>
 </body>
 </html>

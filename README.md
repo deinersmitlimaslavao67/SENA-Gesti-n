@@ -11,17 +11,29 @@ Incluye retroalimentación visual dinámica según el código HTTP devuelto por 
 ```text
 SENA gestión/
 ├── docs/                     # Carpeta para capturas de pantalla y evidencias
-├── Frontend/                 # Capa de cliente (HTML, CSS y JS)
+├── Frontend/                 # Capa de cliente (HTML, CSS y JS modular)
 │   ├── index.html            # Panel General (Dashboard)
-│   ├── programas.html        # Módulo CRUD de Programas
-│   ├── aprendices.html       # Módulo CRUD de Aprendices
-│   ├── instructores.html     # Módulo CRUD de Instructores
-│   ├── cursos.html           # Módulo CRUD de Cursos
-│   ├── matriculas.html       # Módulo CRUD de Matrículas
-│   ├── calificaciones.html   # Módulo CRUD de Calificaciones
-│   ├── logs.html             # Historial automático de Logs de Actividad
-│   ├── app.js                # Lógica central HTTP, CRUD, feedback y logs
-│   └── styles.css            # Estilos globales de la interfaz
+│   ├── css/
+│   │   └── styles.css        # Estilos globales de la interfaz
+│   ├── Modules/              # Vistas HTML de los módulos del sistema
+│   │   ├── programas.html    # Módulo CRUD de Programas
+│   │   ├── aprendices.html   # Módulo CRUD de Aprendices
+│   │   ├── instructores.html # Módulo CRUD de Instructores
+│   │   ├── cursos.html       # Módulo CRUD de Cursos
+│   │   ├── matriculas.html   # Módulo CRUD de Matrículas
+│   │   ├── calificaciones.html # Módulo CRUD de Calificaciones
+│   │   └── logs.html         # Historial automático de Logs de Actividad
+│   └── js/                   # Arquitectura JavaScript modular
+│       ├── config.js         # Constantes globales (API_BASE, códigos HTTP)
+│       ├── api.js            # Capa HTTP REST (fetch, ApiError, CRUD)
+│       ├── logger.js         # Logs automáticos (/logs + localStorage)
+│       ├── ui.js             # Helpers UI, toasts, modal, barra HTTP, sidebar
+│       ├── entities.js       # Configuración de las 6 entidades académicas
+│       ├── validators.js     # Contadores de caracteres, reglas e integridad referencial
+│       ├── crud.js           # Controlador genérico CRUD y buscador 200/404
+│       ├── dashboard.js      # Controlador del Panel General
+│       ├── logs-page.js      # Controlador de la vista de Logs de Actividad
+│       └── main.js           # Punto de entrada (auto-inicialización por página)
 ├── server/                   # Capa de servidor (API REST con JSON Server)
 │   ├── message.json          # Base de datos JSON (colecciones y logs)
 │   └── package.json          # Dependencias del servidor (json-server)
@@ -138,7 +150,7 @@ En la parte inferior izquierda del menú lateral verás el indicador en verde **
 
 - **Retroalimentación visual HTTP dinámica:** Cada consulta (`GET`, `POST`, `PATCH`, `DELETE`) actualiza la barra de estado HTTP y muestra una notificación *toast* con el método, el código HTTP real devuelto por el servidor (`200 OK`, `201 Created`, `404 Not Found`, etc.), el endpoint y la hora exacta.
 - **Botón `Simular 404`:** Disponible en la barra HTTP de todos los módulos para ejecutar una petición `GET` segura hacia un recurso inexistente (`/<modulo>/recurso-inexistente-404`) y evidenciar un `404 Not Found` real sin alterar datos ni bloquear el servidor.
-- **Logs automáticos de actividad (`Frontend/logs.html`):** Registra automáticamente todas las operaciones realizadas en los módulos, con contadores por serie HTTP (`2xx`, `4xx`, `5xx`), filtros por método/módulo/estado, exportación a JSON y sincronización con `/logs`.
+- **Logs automáticos de actividad (`Frontend/Modules/logs.html`):** Registra automáticamente todas las operaciones realizadas en los módulos, con contadores por serie HTTP (`2xx`, `4xx`, `5xx`), filtros por método/módulo/estado, exportación a JSON y sincronización con `/logs`.
 
 ---
 
@@ -190,6 +202,6 @@ Evidencia de una consulta a un recurso inexistente (mediante el buscador o el bo
 
 ### 6. Módulo de Logs de Actividad y registros del servidor
 
-Evidencia simultánea de la vista **Logs de Actividad** (`Frontend/logs.html`) mostrando el historial consolidado de operaciones junto con la traza de peticiones en la consola de JSON Server.
+Evidencia simultánea de la vista **Logs de Actividad** (`Frontend/Modules/logs.html`) mostrando el historial consolidado de operaciones junto con la traza de peticiones en la consola de JSON Server.
 
 ![Evidencia Logs de Actividad - Cliente y Consola](docs/evidencia-logs-actividad.png)

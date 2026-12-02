@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calificaciones — SENA Gestión CRUD</title>
+  <title>Matrículas — SENA Gestión CRUD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body data-page="calificaciones">
+<body data-page="matriculas">
   <div class="app-layout">
     <aside class="sidebar" id="sidebar"></aside>
 
@@ -20,8 +20,8 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <div>
-            <h1 class="page-title">Gestión de Calificaciones</h1>
-            <p class="page-subtitle">Registra notas, observaciones y fechas de evaluación por matrícula</p>
+            <h1 class="page-title">Gestión de Matrículas</h1>
+            <p class="page-subtitle">Inscribe aprendices en los cursos disponibles y controla su estado</p>
           </div>
         </div>
         <div class="topbar-actions">
@@ -37,32 +37,38 @@
         <div class="crud-grid">
           <section class="card form-card" id="form-card">
             <div class="card-header">
-              <h2 class="card-title" id="form-title">Nueva calificación</h2>
+              <h2 class="card-title" id="form-title">Nueva matrícula</h2>
               <span class="edit-badge">Editando</span>
             </div>
             <div class="card-body">
               <form id="entity-form" class="entity-form">
                 <div class="form-group">
-                  <label for="matriculaId">Matrícula (Aprendiz · Curso) <span class="req">*</span></label>
-                  <select id="matriculaId" name="matriculaId" class="form-control" required>
-                    <option value="">Cargando matrículas...</option>
+                  <label for="aprendizId">Aprendiz <span class="req">*</span></label>
+                  <select id="aprendizId" name="aprendizId" class="form-control" required>
+                    <option value="">Cargando aprendices...</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="cursoId">Curso <span class="req">*</span></label>
+                  <select id="cursoId" name="cursoId" class="form-control" required>
+                    <option value="">Cargando cursos...</option>
                   </select>
                 </div>
 
                 <div class="form-row">
                   <div class="form-group">
-                    <label for="nota">Nota (0.0 – 5.0) <span class="req">*</span></label>
-                    <input type="number" id="nota" name="nota" class="form-control" min="0" max="5" step="0.1" placeholder="Ej. 4.5" required>
+                    <label for="fechaMatricula">Fecha de matrícula <span class="req">*</span></label>
+                    <input type="date" id="fechaMatricula" name="fechaMatricula" class="form-control" min="2020-01-01" max="2030-12-31" required>
                   </div>
                   <div class="form-group">
-                    <label for="fecha">Fecha de evaluación <span class="req">*</span></label>
-                    <input type="date" id="fecha" name="fecha" class="form-control" required>
+                    <label for="estado">Estado <span class="req">*</span></label>
+                    <select id="estado" name="estado" class="form-control" required>
+                      <option value="Matriculado">Matriculado</option>
+                      <option value="Completado">Completado</option>
+                      <option value="Retirado">Retirado</option>
+                    </select>
                   </div>
-                </div>
-
-                <div class="form-group">
-                  <label for="observacion">Observación <span class="req">*</span></label>
-                  <textarea id="observacion" name="observacion" class="form-control" placeholder="Ej. Excelente desempeño en las prácticas..." required></textarea>
                 </div>
 
                 <div class="form-actions">
@@ -75,11 +81,11 @@
 
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title">Listado de Calificaciones</h2>
+              <h2 class="card-title">Listado de Matrículas</h2>
               <div class="table-toolbar">
                 <div class="search-box">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <input type="search" id="search-input" placeholder="Buscar por aprendiz, curso u observación...">
+                  <input type="search" id="search-input" maxlength="80" placeholder="Buscar por aprendiz, curso o estado...">
                 </div>
               </div>
             </div>
@@ -87,10 +93,11 @@
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Matrícula (Aprendiz / Curso)</th>
-                    <th>Nota</th>
-                    <th>Observación</th>
+                    <th>ID</th>
+                    <th>Aprendiz</th>
+                    <th>Curso</th>
                     <th>Fecha</th>
+                    <th>Estado</th>
                     <th style="text-align: right;">Acciones</th>
                   </tr>
                 </thead>
@@ -103,6 +110,13 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/logger.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/entities.js"></script>
+  <script src="../js/validators.js"></script>
+  <script src="../js/crud.js"></script>
+  <script src="../js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel General — SENA Gestión CRUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="dashboard">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title">Panel General</h1>
+            <p class="page-subtitle">Resumen de todas las entidades conectadas a JSON Server</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="count-pill" id="total-records">Cargando...</span>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="offline-banner" id="offline-banner">
+          <span><strong>Servidor desconectado:</strong> Inicia JSON Server en tu terminal con <code>npx json-server message.json</code> para cargar y guardar datos.</span>
+        </div>
+
+        <section class="dashboard-hero">
+          <div>
+            <h2>Sistema de Gestión Académica</h2>
+            <p>Administra programas de formación, aprendices, instructores, cursos, matrículas y calificaciones con operaciones CRUD completas en tiempo real.</p>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 12px; color: #c7d2fe; text-transform: uppercase; letter-spacing: 0.05em;">Promedio General</div>
+            <div id="avg-nota" style="font-size: 32px; font-weight: 700; line-height: 1.1;">—</div>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <a href="programas.html" class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <span class="stat-value" id="count-programas">0</span>
+            </div>
+            <div>
+              <div class="stat-label">Programas</div>
+              <div class="stat-desc">Catálogo de programas técnicos y tecnólogos.</div>
+            </div>
+            <div class="stat-footer">
+              <span>Gestionar programas</span>
+              <span>→</span>
+            </div>
+          </a>
+
+          <a href="aprendices.html" class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <span class="stat-value" id="count-aprendices">0</span>
+            </div>
+            <div>
+              <div class="stat-label">Aprendices</div>
+              <div class="stat-desc">Registro de estudiantes, contacto y estado.</div>
+            </div>
+            <div class="stat-footer">
+              <span>Gestionar aprendices</span>
+              <span>→</span>
+            </div>
+          </a>
+
+          <a href="instructores.html" class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon sky">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <span class="stat-value" id="count-instructores">0</span>
+            </div>
+            <div>
+              <div class="stat-label">Instructores</div>
+              <div class="stat-desc">Docentes asignados y sus especialidades.</div>
+            </div>
+            <div class="stat-footer">
+              <span>Gestionar instructores</span>
+              <span>→</span>
+            </div>
+          </a>
+
+          <a href="cursos.html" class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <span class="stat-value" id="count-cursos">0</span>
+            </div>
+            <div>
+              <div class="stat-label">Cursos</div>
+              <div class="stat-desc">Oferta de cursos, carga horaria e instructor.</div>
+            </div>
+            <div class="stat-footer">
+              <span>Gestionar cursos</span>
+              <span>→</span>
+            </div>
+          </a>
+
+          <a href="matriculas.html" class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <span class="stat-value" id="count-matriculas">0</span>
+            </div>
+            <div>
+              <div class="stat-label">Matrículas</div>
+              <div class="stat-desc">Inscripciones de aprendices en cursos.</div>
+            </div>
+            <div class="stat-footer">
+              <span>Gestionar matrículas</span>
+              <span>→</span>
+            </div>
+          </a>
+
+          <a href="calificaciones.html" class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <span class="stat-value" id="count-calificaciones">0</span>
+            </div>
+            <div>
+              <div class="stat-label">Calificaciones</div>
+              <div class="stat-desc">Evaluaciones, notas y observaciones.</div>
+            </div>
+            <div class="stat-footer">
+              <span>Gestionar calificaciones</span>
+              <span>→</span>
+            </div>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

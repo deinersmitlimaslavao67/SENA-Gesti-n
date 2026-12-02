@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprendices — SENA Gestión CRUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="aprendices">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title">Gestión de Aprendices</h1>
+            <p class="page-subtitle">Administra la información personal y estado de los aprendices</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="count-pill" id="record-count">0 registros</span>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="offline-banner" id="offline-banner">
+          <span><strong>Servidor desconectado:</strong> Ejecuta <code>npx json-server message.json</code> para habilitar el CRUD.</span>
+        </div>
+
+        <div class="crud-grid">
+          <section class="card form-card" id="form-card">
+            <div class="card-header">
+              <h2 class="card-title" id="form-title">Nuevo aprendiz</h2>
+              <span class="edit-badge">Editando</span>
+            </div>
+            <div class="card-body">
+              <form id="entity-form" class="entity-form">
+                <div class="form-group">
+                  <label for="documento">Documento de identidad <span class="req">*</span></label>
+                  <input type="text" id="documento" name="documento" class="form-control" placeholder="Ej. 1001234567" required>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="nombres">Nombres <span class="req">*</span></label>
+                    <input type="text" id="nombres" name="nombres" class="form-control" placeholder="Ej. Juan David" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="apellidos">Apellidos <span class="req">*</span></label>
+                    <input type="text" id="apellidos" name="apellidos" class="form-control" placeholder="Ej. Pérez López" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="correo">Correo electrónico <span class="req">*</span></label>
+                  <input type="email" id="correo" name="correo" class="form-control" placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="telefono">Teléfono <span class="req">*</span></label>
+                    <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="3001234567" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de nacimiento <span class="req">*</span></label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="form-control" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ciudad">Ciudad <span class="req">*</span></label>
+                    <input type="text" id="ciudad" name="ciudad" class="form-control" placeholder="Ej. Neiva" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="estado">Estado <span class="req">*</span></label>
+                    <select id="estado" name="estado" class="form-control" required>
+                      <option value="Activo">Activo</option>
+                      <option value="Inactivo">Inactivo</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="submit-btn">Guardar registro</button>
+                  <button type="button" class="btn btn-secondary" id="cancel-edit-btn" style="display: none;">Cancelar</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Listado de Aprendices</h2>
+              <div class="table-toolbar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="search" id="search-input" placeholder="Buscar por nombre, documento o ciudad...">
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Aprendiz</th>
+                    <th>Contacto</th>
+                    <th>Ciudad</th>
+                    <th>Nacimiento</th>
+                    <th>Estado</th>
+                    <th style="text-align: right;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

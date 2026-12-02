@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursos — SENA Gestión CRUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="cursos">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title">Gestión de Cursos</h1>
+            <p class="page-subtitle">Administra cursos, carga horaria y asignación de instructores</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="count-pill" id="record-count">0 registros</span>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="offline-banner" id="offline-banner">
+          <span><strong>Servidor desconectado:</strong> Ejecuta <code>npx json-server message.json</code> para habilitar el CRUD.</span>
+        </div>
+
+        <div class="crud-grid">
+          <section class="card form-card" id="form-card">
+            <div class="card-header">
+              <h2 class="card-title" id="form-title">Nuevo curso</h2>
+              <span class="edit-badge">Editando</span>
+            </div>
+            <div class="card-body">
+              <form id="entity-form" class="entity-form">
+                <div class="form-group">
+                  <label for="nombre">Nombre del curso <span class="req">*</span></label>
+                  <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ej. Fundamentos de Java" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="descripcion">Descripción <span class="req">*</span></label>
+                  <textarea id="descripcion" name="descripcion" class="form-control" placeholder="Breve descripción de los contenidos del curso..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="horas">Intensidad (horas) <span class="req">*</span></label>
+                    <input type="number" id="horas" name="horas" class="form-control" min="1" max="1000" placeholder="60" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="estado">Estado <span class="req">*</span></label>
+                    <select id="estado" name="estado" class="form-control" required>
+                      <option value="Disponible">Disponible</option>
+                      <option value="En curso">En curso</option>
+                      <option value="Finalizado">Finalizado</option>
+                      <option value="Inactivo">Inactivo</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="instructorId">Instructor asignado <span class="req">*</span></label>
+                  <select id="instructorId" name="instructorId" class="form-control" required>
+                    <option value="">Cargando instructores...</option>
+                  </select>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="submit-btn">Guardar registro</button>
+                  <button type="button" class="btn btn-secondary" id="cancel-edit-btn" style="display: none;">Cancelar</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Listado de Cursos</h2>
+              <div class="table-toolbar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="search" id="search-input" placeholder="Buscar por nombre, instructor o estado...">
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Curso</th>
+                    <th>Horas</th>
+                    <th>Instructor</th>
+                    <th>Estado</th>
+                    <th style="text-align: right;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

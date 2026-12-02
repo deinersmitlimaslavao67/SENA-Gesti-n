@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logs de Actividad — SENA Gestión CRUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="logs">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title">Logs de Actividad</h1>
+            <p class="page-subtitle">Historial automático de todas las operaciones CRUD y respuestas HTTP del sistema</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="count-pill" id="logs-count">0 eventos</span>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="offline-banner" id="offline-banner">
+          <span><strong>Servidor desconectado:</strong> Mostrando logs guardados localmente en el navegador. Inicia <code>npx json-server message.json</code> para sincronizar con el servidor.</span>
+        </div>
+
+        <section class="logs-summary-grid">
+          <div class="log-stat-card">
+            <span class="log-stat-label">Total registrados</span>
+            <span class="log-stat-value" id="logs-stat-total">0</span>
+          </div>
+          <div class="log-stat-card stat-success">
+            <span class="log-stat-label">Exitosos (2xx)</span>
+            <span class="log-stat-value" id="logs-stat-2xx">0</span>
+          </div>
+          <div class="log-stat-card stat-warning">
+            <span class="log-stat-label">Serie 4xx (Cliente)</span>
+            <span class="log-stat-value" id="logs-stat-4xx">0</span>
+          </div>
+          <div class="log-stat-card stat-danger">
+            <span class="log-stat-label">Serie 5xx / Red</span>
+            <span class="log-stat-value" id="logs-stat-err">0</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Registro de Operaciones</h2>
+            <div class="logs-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="logs-refresh-btn">Actualizar</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="logs-export-btn">Exportar JSON</button>
+              <button type="button" class="btn btn-danger btn-sm" id="logs-clear-btn">Limpiar logs</button>
+            </div>
+          </div>
+
+          <div class="logs-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="logs-search-input" placeholder="Buscar por endpoint, mensaje, módulo o código HTTP...">
+            </div>
+
+            <select id="logs-filter-method" class="form-control log-filter-select" aria-label="Filtrar por método HTTP">
+              <option value="">Todos los métodos</option>
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="PATCH">PATCH</option>
+              <option value="DELETE">DELETE</option>
+            </select>
+
+            <select id="logs-filter-module" class="form-control log-filter-select" aria-label="Filtrar por módulo">
+              <option value="">Todos los módulos</option>
+              <option value="dashboard">Panel General</option>
+              <option value="programas">Programas</option>
+              <option value="aprendices">Aprendices</option>
+              <option value="instructores">Instructores</option>
+              <option value="cursos">Cursos</option>
+              <option value="matriculas">Matrículas</option>
+              <option value="calificaciones">Calificaciones</option>
+            </select>
+
+            <select id="logs-filter-status" class="form-control log-filter-select" aria-label="Filtrar por código HTTP">
+              <option value="">Todos los estados</option>
+              <option value="2xx">2xx Éxito</option>
+              <option value="201">201 Created</option>
+              <option value="4xx">4xx Cliente</option>
+              <option value="5xx">5xx / Sin conexión</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Fecha y hora</th>
+                  <th>Módulo</th>
+                  <th>Método</th>
+                  <th>Código HTTP</th>
+                  <th>Endpoint</th>
+                  <th>Detalle de la operación</th>
+                </tr>
+              </thead>
+              <tbody id="logs-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

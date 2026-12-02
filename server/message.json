@@ -169,5 +169,103 @@
       "fecha": "2026-11-17"
     }
   ],
+  "logs": [
+    {
+      "logKey": "1796241473182-25zva",
+      "timestamp": "2026-12-02T19:57:53.182Z",
+      "fechaHora": "02/12/2026, 14:57:53",
+      "modulo": "aprendices",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/aprendices",
+      "mensaje": "Consulta de aprendices completada (4 registros).",
+      "id": "Emm3gze_X2U"
+    },
+    {
+      "logKey": "1796241476584-7b5ph",
+      "timestamp": "2026-12-02T19:57:56.584Z",
+      "fechaHora": "02/12/2026, 14:57:56",
+      "modulo": "aprendices",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/aprendices",
+      "mensaje": "Consulta de aprendices completada (4 registros).",
+      "id": "Nukn_1VdnA4"
+    },
+    {
+      "logKey": "1796241480702-3vb5s",
+      "timestamp": "2026-12-02T19:58:00.702Z",
+      "fechaHora": "02/12/2026, 14:58:00",
+      "modulo": "aprendices",
+      "metodo": "GET",
+      "status": 404,
+      "statusText": "404 Not Found",
+      "endpoint": "/aprendices/deiner",
+      "mensaje": "No se encontraron aprendices para \"deiner\" (404 Not Found).",
+      "id": "Go86gHk0GQ4"
+    },
+    {
+      "logKey": "1796241495385-1c9p1",
+      "timestamp": "2026-12-02T19:58:15.385Z",
+      "fechaHora": "02/12/2026, 14:58:15",
+      "modulo": "programas",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/programas",
+      "mensaje": "Consulta de programas completada (4 registros).",
+      "id": "Eh3_Up3tpgs"
+    },
+    {
+      "logKey": "1796241513031-uxuir",
+      "timestamp": "2026-12-02T19:58:33.031Z",
+      "fechaHora": "02/12/2026, 14:58:33",
+      "modulo": "programas",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/programas/A2raMW5ayuM",
+      "mensaje": "Registro de programa #A2raMW5ayuM cargado para edición.",
+      "id": "UMeRDF5of5g"
+    },
+    {
+      "logKey": "1796241513037-a7j0y",
+      "timestamp": "2026-12-02T19:58:33.037Z",
+      "fechaHora": "02/12/2026, 14:58:33",
+      "modulo": "programas",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/programas/A2raMW5ayuM",
+      "mensaje": "Registro de programa #A2raMW5ayuM cargado para edición.",
+      "id": "LJYokmxO7fQ"
+    },
+    {
+      "logKey": "1796241530864-0sfsa",
+      "timestamp": "2026-12-02T19:58:50.864Z",
+      "fechaHora": "02/12/2026, 14:58:50",
+      "modulo": "programas",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/programas/0m3jfaNcCnk",
+      "mensaje": "Registro de programa #0m3jfaNcCnk cargado para edición.",
+      "id": "v9eRnN8F19k"
+    },
+    {
+      "logKey": "1796241540108-n725s",
+      "timestamp": "2026-12-02T19:59:00.108Z",
+      "fechaHora": "02/12/2026, 14:59:00",
+      "modulo": "dashboard",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/6 módulos",
+      "mensaje": "Consulta general completada (19 registros en 6 módulos).",
+      "id": "f4m6zn5d7eY"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

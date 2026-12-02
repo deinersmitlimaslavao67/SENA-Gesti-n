@@ -268,9 +268,149 @@ function registerHttpRefreshHandler(handler) {
   activeHttpRefreshHandler = handler;
 }
 
+// ============================================================================
+// 2.1 LOGS AUTOMÁTICOS DE ACTIVIDAD (JSON Server /logs + respaldo localStorage)
+// ============================================================================
+const ACTIVITY_LOGS_STORAGE_KEY = "sena_gestion_activity_logs";
+const ACTIVITY_LOGS_MAX_LOCAL = 300;
+
+const activityLogger = {
+  readLocal() {
+    try {
+      const raw = localStorage.getItem(ACTIVITY_LOGS_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  },
+
+  writeLocal(logs) {
+    try {
+      const trimmed = logs.slice(0, ACTIVITY_LOGS_MAX_LOCAL);
+      localStorage.setItem(ACTIVITY_LOGS_STORAGE_KEY, JSON.stringify(trimmed));
+    } catch {
+      // Ignora errores de cuota en modo privado
+    }
+  },
+
+  /**
+   * Registra automáticamente una operación en localStorage y la sincroniza
+   * en segundo plano con JSON Server (POST /logs) sin bloquear la interfaz.
+   */
+  record({ method, status, statusText, endpoint, message, moduleName }) {
+    // Evita registrar operaciones sobre el propio endpoint /logs
+    if (endpoint && String(endpoint).startsWith("/logs")) return;
+
+    const now = new Date();
+    const entry = {
+      logKey: `${now.getTime()}-${Math.random().toString(36).slice(2, 7)}`,
+      timestamp: now.toISOString(),
+      fechaHora: now.toLocaleString("es-CO", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }),
+      modulo: moduleName || document.body.dataset.page || "general",
+      metodo: (method || "HTTP").toUpperCase(),
+      status: status ?? null,
+      statusText: formatHttpStatus(status, statusText),
+      endpoint: endpoint || "",
+      mensaje: message || "",
+    };
+
+    // 1. Guarda inmediatamente en localStorage (disponible incluso offline)
+    const current = this.readLocal();
+    current.unshift(entry);
+    this.writeLocal(current);
+
+    // 2. Sincroniza en segundo plano con JSON Server (POST /logs)
+    fetch(`${API_BASE}/logs`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry),
+    }).catch(() => {
+      // Si el servidor está apagado o aún no tiene /logs, conserva el log local
+    });
+  },
+
+  /**
+   * Obtiene los logs combinando JSON Server (/logs) y localStorage,
+   * eliminando duplicados por `logKey` y ordenando del más reciente al más antiguo.
+   */
+  async loadAll() {
+    const localLogs = this.readLocal();
+    let serverLogs = [];
+    let serverOnline = false;
+
+    try {
+      const res = await fetch(`${API_BASE}/logs`);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          serverLogs = data;
+          serverOnline = true;
+        }
+      }
+    } catch {
+      serverOnline = false;
+    }
+
+    const mergedMap = new Map();
+    [...serverLogs, ...localLogs].forEach((item) => {
+      const key =
+        item.logKey ||
+        `${item.timestamp || ""}-${item.metodo || ""}-${item.endpoint || ""}-${item.id || ""}`;
+      if (!mergedMap.has(key)) {
+        mergedMap.set(key, item);
+      }
+    });
+
+    const merged = Array.from(mergedMap.values()).sort((a, b) => {
+      const ta = new Date(a.timestamp || 0).getTime();
+      const tb = new Date(b.timestamp || 0).getTime();
+      return tb - ta;
+    });
+
+    this.writeLocal(merged);
+    return { logs: merged, serverOnline };
+  },
+
+  /**
+   * Limpia el historial de logs tanto en localStorage como en JSON Server (/logs).
+   */
+  async clearAll() {
+    this.writeLocal([]);
+    try {
+      const res = await fetch(`${API_BASE}/logs`);
+      if (res.ok) {
+        const serverLogs = await res.json();
+        if (Array.isArray(serverLogs) && serverLogs.length > 0) {
+          await Promise.all(
+            serverLogs
+              .filter((item) => item && item.id !== undefined)
+              .map((item) =>
+                fetch(`${API_BASE}/logs/${encodeURIComponent(item.id)}`, {
+                  method: "DELETE",
+                }),
+              ),
+          );
+        }
+      }
+    } catch {
+      // Si el servidor no responde, al menos se limpió el almacenamiento local
+    }
+  },
+};
+
 /**
  * Muestra y actualiza la barra dinámica de retroalimentación HTTP en la interfaz
- * de cualquier módulo, junto con la notificación toast correspondiente.
+ * de cualquier módulo, junto con la notificación toast correspondiente y el
+ * registro automático en el log de actividad.
  */
 function showHttpFeedback({
   method,
@@ -279,6 +419,7 @@ function showHttpFeedback({
   endpoint = "",
   message = "",
   showToastNotification = true,
+  recordLog = true,
 }) {
   const upperMethod = (method || "HTTP").toUpperCase();
   const statusClass = getHttpStatusClass(status);
@@ -292,6 +433,16 @@ function showHttpFeedback({
     second: "2-digit",
     hour12: false,
   });
+
+  if (recordLog) {
+    activityLogger.record({
+      method: upperMethod,
+      status,
+      statusText,
+      endpoint,
+      message,
+    });
+  }
 
   // Inserta el banner de estado HTTP justo después de #offline-banner en .page-body
   let banner = document.getElementById("http-feedback-banner");
@@ -320,6 +471,10 @@ function showHttpFeedback({
           <span>Consultar (GET)</span>
         </button>`
       : "";
+    const logsLinkHtml =
+      document.body.dataset.page !== "logs"
+        ? `<a href="logs.html" class="http-logs-link" title="Ver historial completo de logs">Ver logs</a>`
+        : "";
 
     banner.innerHTML = `
       <div class="http-feedback-main">
@@ -331,6 +486,7 @@ function showHttpFeedback({
         ${endpoint ? `<span class="http-endpoint">${escapeHtml(endpoint)}</span>` : ""}
         <span class="http-time">${escapeHtml(timeStr)}</span>
         ${refreshBtnHtml}
+        ${logsLinkHtml}
       </div>
     `;
 
@@ -507,6 +663,13 @@ const NAV_ITEMS = [
     label: "Calificaciones",
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
   },
+  {
+    key: "logs",
+    href: "logs.html",
+    label: "Logs de Actividad",
+    section: "Sistema",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  },
 ];
 
 /**
@@ -517,10 +680,14 @@ function mountSidebar(activeKey) {
   const sidebarEl = document.getElementById("sidebar");
   if (!sidebarEl) return;
 
-  // Genera los enlaces y agrega el subtítulo "Entidades" antes del segundo elemento
+  // Genera los enlaces y agrega subtítulos de sección ("Entidades", "Sistema")
   const linksHtml = NAV_ITEMS.map((item, idx) => {
-    const section =
-      idx === 1 ? `<div class="nav-section-label">Entidades</div>` : "";
+    let section = "";
+    if (idx === 1) {
+      section = `<div class="nav-section-label">Entidades</div>`;
+    } else if (item.section) {
+      section = `<div class="nav-section-label">${escapeHtml(item.section)}</div>`;
+    }
     const activeClass = item.key === activeKey ? "active" : "";
     return `${section}<a href="${item.href}" class="nav-link ${activeClass}">${item.icon}<span>${item.label}</span></a>`;
   }).join("");
@@ -1484,15 +1651,189 @@ async function initDashboard() {
 }
 
 // ============================================================================
-// 8. AUTO-INICIALIZACIÓN AL CARGAR EL DOM
+// 8. CONTROLADOR DE LOGS DE ACTIVIDAD (logs.html)
+// ============================================================================
+async function initLogsPage() {
+  mountSidebar("logs");
+
+  const tableBody = document.getElementById("logs-table-body");
+  const countPill = document.getElementById("logs-count");
+  const searchInput = document.getElementById("logs-search-input");
+  const methodFilter = document.getElementById("logs-filter-method");
+  const moduleFilter = document.getElementById("logs-filter-module");
+  const statusFilter = document.getElementById("logs-filter-status");
+  const refreshBtn = document.getElementById("logs-refresh-btn");
+  const exportBtn = document.getElementById("logs-export-btn");
+  const clearBtn = document.getElementById("logs-clear-btn");
+
+  const statTotal = document.getElementById("logs-stat-total");
+  const stat2xx = document.getElementById("logs-stat-2xx");
+  const stat4xx = document.getElementById("logs-stat-4xx");
+  const statErr = document.getElementById("logs-stat-err");
+
+  let allLogs = [];
+
+  function updateSummaryStats() {
+    const total = allLogs.length;
+    const okCount = allLogs.filter(
+      (l) => l.status >= 200 && l.status < 300,
+    ).length;
+    const warnCount = allLogs.filter(
+      (l) => l.status >= 400 && l.status < 500,
+    ).length;
+    const errCount = allLogs.filter(
+      (l) => !l.status || l.status >= 500,
+    ).length;
+
+    if (statTotal) statTotal.textContent = total;
+    if (stat2xx) stat2xx.textContent = okCount;
+    if (stat4xx) stat4xx.textContent = warnCount;
+    if (statErr) statErr.textContent = errCount;
+  }
+
+  function renderLogsTable() {
+    const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    const methodVal = methodFilter ? methodFilter.value : "";
+    const moduleVal = moduleFilter ? moduleFilter.value : "";
+    const statusVal = statusFilter ? statusFilter.value : "";
+
+    const filtered = allLogs.filter((log) => {
+      if (methodVal && (log.metodo || "").toUpperCase() !== methodVal) {
+        return false;
+      }
+      if (moduleVal && (log.modulo || "") !== moduleVal) {
+        return false;
+      }
+      if (statusVal) {
+        const s = Number(log.status);
+        if (statusVal === "2xx" && !(s >= 200 && s < 300)) return false;
+        if (statusVal === "201" && s !== 201) return false;
+        if (statusVal === "4xx" && !(s >= 400 && s < 500)) return false;
+        if (statusVal === "5xx" && !(!log.status || s >= 500)) return false;
+      }
+      if (query) {
+        const haystack =
+          `${log.fechaHora || ""} ${log.modulo || ""} ${log.metodo || ""} ${log.status || ""} ${log.statusText || ""} ${log.endpoint || ""} ${log.mensaje || ""}`.toLowerCase();
+        if (!haystack.includes(query)) return false;
+      }
+      return true;
+    });
+
+    if (countPill) {
+      countPill.textContent = `${filtered.length} ${filtered.length === 1 ? "evento" : "eventos"}`;
+    }
+
+    if (filtered.length === 0) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="6">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <h3>${allLogs.length === 0 ? "Aún no hay logs registrados" : "Sin resultados para los filtros aplicados"}</h3>
+              <p>${allLogs.length === 0 ? "Realiza consultas, registros, ediciones o eliminaciones en cualquier módulo para ver la actividad aquí." : "Prueba cambiando el método, módulo, estado o término de búsqueda."}</p>
+            </div>
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    tableBody.innerHTML = filtered
+      .map((log) => {
+        const method = (log.metodo || "HTTP").toUpperCase();
+        const methodClass = log.status
+          ? `method-${method.toLowerCase()}`
+          : "method-error";
+        const statusClass = getHttpStatusClass(log.status);
+        const statusLabel =
+          log.statusText || formatHttpStatus(log.status, "");
+        return `
+          <tr>
+            <td><span class="log-timestamp">${escapeHtml(log.fechaHora || log.timestamp || "—")}</span></td>
+            <td><span class="log-module-badge">${escapeHtml(log.modulo || "general")}</span></td>
+            <td><span class="http-method-badge ${methodClass}">${escapeHtml(method)}</span></td>
+            <td><span class="http-status-badge ${statusClass}">${escapeHtml(statusLabel)}</span></td>
+            <td><span class="http-endpoint">${escapeHtml(log.endpoint || "—")}</span></td>
+            <td>${escapeHtml(log.mensaje || "—")}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  async function refreshLogs() {
+    const { logs, serverOnline } = await activityLogger.loadAll();
+    allLogs = logs;
+    setApiStatus(serverOnline);
+    updateSummaryStats();
+    renderLogsTable();
+  }
+
+  if (searchInput) searchInput.addEventListener("input", renderLogsTable);
+  if (methodFilter) methodFilter.addEventListener("change", renderLogsTable);
+  if (moduleFilter) moduleFilter.addEventListener("change", renderLogsTable);
+  if (statusFilter) statusFilter.addEventListener("change", renderLogsTable);
+
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", async () => {
+      await refreshLogs();
+      showToast("Logs de actividad actualizados.", "info");
+    });
+  }
+
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(allLogs, null, 2)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `logs-actividad-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Historial de logs exportado en JSON.", "success");
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", async () => {
+      const confirmed = await showConfirmModal(
+        "Limpiar logs de actividad",
+        "¿Deseas eliminar todo el historial de logs registrados? Esta acción no se puede deshacer.",
+      );
+      if (!confirmed) return;
+      await activityLogger.clearAll();
+      await refreshLogs();
+      showToast("Historial de logs limpiado correctamente.", "info");
+    });
+  }
+
+  // Escucha cambios en localStorage si hay otra pestaña abierta realizando operaciones
+  window.addEventListener("storage", (e) => {
+    if (e.key === ACTIVITY_LOGS_STORAGE_KEY) {
+      refreshLogs();
+    }
+  });
+
+  await refreshLogs();
+}
+
+// ============================================================================
+// 9. AUTO-INICIALIZACIÓN AL CARGAR EL DOM
 // ============================================================================
 // Cuando el HTML termina de cargarse, lee el atributo `data-page` del <body>:
 // - Si es "dashboard" (index.html) -> ejecuta initDashboard().
+// - Si es "logs" (logs.html) -> ejecuta initLogsPage().
 // - Si coincide con una clave de ENTITY_CONFIGS -> ejecuta initEntityPage(page).
 document.addEventListener("DOMContentLoaded", () => {
   const page = document.body.dataset.page;
   if (page === "dashboard") {
     initDashboard();
+  } else if (page === "logs") {
+    initLogsPage();
   } else if (page && ENTITY_CONFIGS[page]) {
     initEntityPage(page);
   }

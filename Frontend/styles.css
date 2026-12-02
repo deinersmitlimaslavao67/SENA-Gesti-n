@@ -926,6 +926,193 @@ textarea.form-control {
   gap: 10px;
 }
 
+/* ===== HTTP Feedback Banner ===== */
+.http-feedback-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--success);
+  border-radius: var(--radius-md);
+  padding: 11px 16px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-xs);
+  font-size: 13px;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.http-feedback-banner.visible {
+  display: flex;
+}
+
+.http-feedback-banner.pulse {
+  animation: httpPulse 380ms ease-out;
+}
+
+.http-feedback-banner.status-2xx {
+  border-left-color: var(--success);
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.06) 0%, var(--bg-surface) 36%);
+}
+
+.http-feedback-banner.status-201 {
+  border-left-color: var(--primary);
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.07) 0%, var(--bg-surface) 36%);
+}
+
+.http-feedback-banner.status-4xx {
+  border-left-color: var(--warning);
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.08) 0%, var(--bg-surface) 36%);
+}
+
+.http-feedback-banner.status-5xx,
+.http-feedback-banner.status-error {
+  border-left-color: var(--danger);
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.07) 0%, var(--bg-surface) 36%);
+}
+
+.http-feedback-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1;
+}
+
+.http-feedback-message {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.http-feedback-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.http-endpoint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+}
+
+.http-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.http-method-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.http-method-badge.method-get {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.http-method-badge.method-post {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.http-method-badge.method-patch,
+.http-method-badge.method-put {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.http-method-badge.method-delete {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.http-method-badge.method-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.http-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.http-status-badge.status-2xx {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.http-status-badge.status-201 {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.http-status-badge.status-4xx {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.http-status-badge.status-5xx,
+.http-status-badge.status-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.http-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.http-refresh-btn:hover {
+  background: var(--primary-soft);
+  border-color: #c7d2fe;
+  color: var(--primary);
+}
+
+.http-refresh-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+@keyframes httpPulse {
+  0% { transform: translateY(-2px); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+  100% { transform: translateY(0); box-shadow: var(--shadow-xs); }
+}
+
 /* ===== Toast Notifications ===== */
 .toast-container {
   position: fixed;
@@ -939,8 +1126,9 @@ textarea.form-control {
 
 .toast {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   background: #0f172a;
   color: #ffffff;
   padding: 12px 16px;
@@ -948,14 +1136,79 @@ textarea.form-control {
   font-size: 13.5px;
   font-weight: 500;
   box-shadow: var(--shadow-lg);
-  min-width: 260px;
-  max-width: 380px;
+  min-width: 280px;
+  max-width: 420px;
   animation: toastIn 220ms ease-out;
 }
 
 .toast.success { border-left: 4px solid #10b981; }
+.toast.created { border-left: 4px solid #818cf8; }
+.toast.warning { border-left: 4px solid #f59e0b; }
 .toast.error { border-left: 4px solid #ef4444; }
 .toast.info { border-left: 4px solid #38bdf8; }
+
+.toast-http-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.toast-http-endpoint {
+  margin-left: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.toast-message {
+  line-height: 1.4;
+  color: #f8fafc;
+}
+
+.toast .http-method-badge.method-get {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+}
+
+.toast .http-method-badge.method-post {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.toast .http-method-badge.method-patch,
+.toast .http-method-badge.method-put {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+.toast .http-method-badge.method-delete,
+.toast .http-method-badge.method-error {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.toast .http-status-badge.status-2xx {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.toast .http-status-badge.status-201 {
+  background: rgba(129, 140, 248, 0.25);
+  color: #c7d2fe;
+}
+
+.toast .http-status-badge.status-4xx {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+.toast .http-status-badge.status-5xx,
+.toast .http-status-badge.status-error {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
 
 @keyframes toastIn {
   from { opacity: 0; transform: translateY(12px); }

@@ -26,63 +26,132 @@
 const API_BASE = "http://localhost:3000";
 
 // ============================================================================
-// 1. UTILIDADES HTTP (CRUD con fetch)
+// 1. UTILIDADES HTTP (CRUD con fetch + metadatos de código HTTP)
 // ============================================================================
+// Diccionario estándar de textos HTTP usado como respaldo cuando el servidor
+// omite `res.statusText` (común en HTTP/2 o servidores minimalistas).
+const HTTP_STATUS_TEXT = {
+  200: "OK",
+  201: "Created",
+  202: "Accepted",
+  204: "No Content",
+  400: "Bad Request",
+  401: "Unauthorized",
+  403: "Forbidden",
+  404: "Not Found",
+  409: "Conflict",
+  422: "Unprocessable Entity",
+  500: "Internal Server Error",
+  502: "Bad Gateway",
+  503: "Service Unavailable",
+};
+
+function getHttpStatusText(status, rawStatusText = "") {
+  const clean = (rawStatusText || "").trim();
+  return clean || HTTP_STATUS_TEXT[status] || "Respuesta HTTP";
+}
+
+function formatHttpStatus(status, rawStatusText = "") {
+  if (!status) return "Sin conexión";
+  return `${status} ${getHttpStatusText(status, rawStatusText)}`;
+}
+
+/**
+ * Error enriquecido con los metadatos HTTP reales devueltos por el servidor.
+ */
+class ApiError extends Error {
+  constructor(message, { status, statusText, method, endpoint }) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.statusText = statusText;
+    this.method = method;
+    this.endpoint = endpoint;
+  }
+}
+
 // Objeto que centraliza todas las llamadas a la API REST de json-server.
-// Cada método es `async` (devuelve una Promesa) y lanza un Error si la respuesta
-// HTTP no es exitosa (res.ok === false, por ejemplo 404 o 500).
+// Cada método devuelve `{ data, status, statusText, method, endpoint, ok }`
+// para que la interfaz muestre el código HTTP real devuelto por el servidor.
 const api = {
+  async request(method, endpoint, payload = undefined) {
+    const options = { method };
+    if (payload !== undefined) {
+      options.headers = { "Content-Type": "application/json" };
+      options.body = JSON.stringify(payload);
+    }
+
+    const res = await fetch(`${API_BASE}${endpoint}`, options);
+    const status = res.status;
+    const statusText = getHttpStatusText(status, res.statusText);
+
+    if (!res.ok) {
+      throw new ApiError(
+        `Error en ${method} ${endpoint} (${status} ${statusText})`,
+        { status, statusText, method, endpoint },
+      );
+    }
+
+    let data = null;
+    if (status !== 204) {
+      const rawText = await res.text();
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          data = rawText;
+        }
+      }
+    }
+
+    return {
+      data,
+      status,
+      statusText,
+      method,
+      endpoint,
+      ok: res.ok,
+    };
+  },
+
   /**
    * READ (Leer todos): obtiene el arreglo completo de una colección.
-   * Ejemplo: api.getAll("programas") -> GET http://localhost:3000/programas
+   * Ejemplo: api.getAll("programas") -> GET http://localhost:3000/programas (200 OK)
    */
-  async getAll(entity) {
-    const res = await fetch(`${API_BASE}/${entity}`);
-    if (!res.ok) throw new Error(`Error al cargar ${entity} (${res.status})`);
-    return res.json(); // Convierte el cuerpo JSON de la respuesta en arreglo/objeto JS
+  getAll(entity) {
+    return this.request("GET", `/${entity}`);
+  },
+
+  /**
+   * READ BY ID (Consultar un registro por ID/término):
+   * Ejemplo: api.getById("instructores", "1") -> GET /instructores/1 (200 OK o 404 Not Found)
+   */
+  getById(entity, id) {
+    return this.request("GET", `/${entity}/${encodeURIComponent(id)}`);
   },
 
   /**
    * CREATE (Crear): envía un nuevo objeto para guardarlo en message.json.
-   * json-server genera automáticamente un `id` si no se envía uno.
-   * Ejemplo: api.create("programas", { nombre: "..." }) -> POST http://localhost:3000/programas
+   * Ejemplo: api.create("programas", { nombre: "..." }) -> POST /programas (201 Created)
    */
-  async create(entity, payload) {
-    const res = await fetch(`${API_BASE}/${entity}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" }, // Indica al servidor que enviamos JSON
-      body: JSON.stringify(payload), // Serializa el objeto JS a texto JSON
-    });
-    if (!res.ok) throw new Error(`Error al crear registro (${res.status})`);
-    return res.json();
+  create(entity, payload) {
+    return this.request("POST", `/${entity}`, payload);
   },
 
   /**
    * UPDATE (Actualizar parcialmente): modifica solo los campos enviados de un registro por su ID.
-   * `encodeURIComponent(id)` protege la URL si el ID contiene caracteres especiales.
-   * Ejemplo: api.update("programas", "1", { nombre: "..." }) -> PATCH http://localhost:3000/programas/1
+   * Ejemplo: api.update("programas", "1", { nombre: "..." }) -> PATCH /programas/1 (200 OK)
    */
-  async update(entity, id, payload) {
-    const res = await fetch(`${API_BASE}/${entity}/${encodeURIComponent(id)}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok)
-      throw new Error(`Error al actualizar registro (${res.status})`);
-    return res.json();
+  update(entity, id, payload) {
+    return this.request("PATCH", `/${entity}/${encodeURIComponent(id)}`, payload);
   },
 
   /**
    * DELETE (Eliminar): borra un registro específico por su ID.
-   * Ejemplo: api.remove("programas", "1") -> DELETE http://localhost:3000/programas/1
+   * Ejemplo: api.remove("programas", "1") -> DELETE /programas/1 (200 OK)
    */
-  async remove(entity, id) {
-    const res = await fetch(`${API_BASE}/${entity}/${encodeURIComponent(id)}`, {
-      method: "DELETE",
-    });
-    if (!res.ok) throw new Error(`Error al eliminar registro (${res.status})`);
-    return true;
+  remove(entity, id) {
+    return this.request("DELETE", `/${entity}/${encodeURIComponent(id)}`);
   },
 };
 
@@ -118,12 +187,32 @@ function parseIdValue(val) {
 }
 
 /**
- * Muestra una notificación flotante temporal (toast) en la esquina inferior derecha.
- * @param {string} message - Texto a mostrar.
- * @param {"success"|"error"|"info"} type - Define el color del borde según styles.css.
+ * Determina la clase semántica de estilo a partir del código HTTP real.
  */
-function showToast(message, type = "success") {
-  // Crea el contenedor de toasts la primera vez que se llama
+function getHttpStatusClass(status) {
+  if (!status) return "status-error";
+  if (status === 201) return "status-201";
+  if (status >= 200 && status < 300) return "status-2xx";
+  if (status >= 400 && status < 500) return "status-4xx";
+  return "status-5xx";
+}
+
+function getToastTypeFromStatus(status) {
+  if (!status) return "error";
+  if (status === 201) return "created";
+  if (status >= 200 && status < 300) return "success";
+  if (status >= 400 && status < 500) return "warning";
+  return "error";
+}
+
+/**
+ * Muestra una notificación flotante temporal (toast) en la esquina inferior derecha.
+ * Soporta mensajes simples o retroalimentación HTTP con método, código y endpoint.
+ * @param {string} message - Texto a mostrar.
+ * @param {"success"|"created"|"warning"|"error"|"info"} type - Define el color del borde.
+ * @param {{ method?: string, status?: number|null, statusText?: string, endpoint?: string }|null} httpMeta
+ */
+function showToast(message, type = "success", httpMeta = null) {
   let container = document.getElementById("toast-container");
   if (!container) {
     container = document.createElement("div");
@@ -132,19 +221,162 @@ function showToast(message, type = "success") {
     document.body.appendChild(container);
   }
 
-  // Crea el elemento toast con el mensaje seguro (textContent evita HTML)
   const toast = document.createElement("div");
   toast.className = `toast ${type}`;
-  toast.textContent = message;
+
+  if (httpMeta) {
+    const method = (httpMeta.method || "HTTP").toUpperCase();
+    const methodClass = httpMeta.status
+      ? `method-${method.toLowerCase()}`
+      : "method-error";
+    const statusClass = getHttpStatusClass(httpMeta.status);
+    const statusLabel = formatHttpStatus(httpMeta.status, httpMeta.statusText);
+    const endpointHtml = httpMeta.endpoint
+      ? `<span class="toast-http-endpoint">${escapeHtml(httpMeta.endpoint)}</span>`
+      : "";
+
+    toast.innerHTML = `
+      <div class="toast-http-header">
+        <span class="http-method-badge ${methodClass}">${escapeHtml(method)}</span>
+        <span class="http-status-badge ${statusClass}">${escapeHtml(statusLabel)}</span>
+        ${endpointHtml}
+      </div>
+      <div class="toast-message">${escapeHtml(message)}</div>
+    `;
+  } else {
+    const msgEl = document.createElement("div");
+    msgEl.className = "toast-message";
+    msgEl.textContent = message;
+    toast.appendChild(msgEl);
+  }
+
   container.appendChild(toast);
 
-  // Después de 3.2 segundos inicia animación de salida y luego lo elimina del DOM
+  const duration = httpMeta ? 4200 : 3200;
   setTimeout(() => {
     toast.style.opacity = "0";
     toast.style.transform = "translateY(8px)";
     toast.style.transition = "opacity 200ms, transform 200ms";
     setTimeout(() => toast.remove(), 220);
-  }, 3200);
+  }, duration);
+}
+
+// Callback opcional de recarga (GET) registrado por la página activa
+let activeHttpRefreshHandler = null;
+
+function registerHttpRefreshHandler(handler) {
+  activeHttpRefreshHandler = handler;
+}
+
+/**
+ * Muestra y actualiza la barra dinámica de retroalimentación HTTP en la interfaz
+ * de cualquier módulo, junto con la notificación toast correspondiente.
+ */
+function showHttpFeedback({
+  method,
+  status = null,
+  statusText = "",
+  endpoint = "",
+  message = "",
+  showToastNotification = true,
+}) {
+  const upperMethod = (method || "HTTP").toUpperCase();
+  const statusClass = getHttpStatusClass(status);
+  const methodClass = status
+    ? `method-${upperMethod.toLowerCase()}`
+    : "method-error";
+  const statusLabel = formatHttpStatus(status, statusText);
+  const timeStr = new Date().toLocaleTimeString("es-CO", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
+
+  // Inserta el banner de estado HTTP justo después de #offline-banner en .page-body
+  let banner = document.getElementById("http-feedback-banner");
+  if (!banner) {
+    const pageBody = document.querySelector(".page-body");
+    if (pageBody) {
+      banner = document.createElement("div");
+      banner.id = "http-feedback-banner";
+      banner.className = "http-feedback-banner";
+      banner.setAttribute("role", "status");
+      banner.setAttribute("aria-live", "polite");
+      const offlineBanner = document.getElementById("offline-banner");
+      if (offlineBanner && offlineBanner.parentNode === pageBody) {
+        offlineBanner.insertAdjacentElement("afterend", banner);
+      } else {
+        pageBody.prepend(banner);
+      }
+    }
+  }
+
+  if (banner) {
+    banner.className = `http-feedback-banner visible ${statusClass}`;
+    const refreshBtnHtml = activeHttpRefreshHandler
+      ? `<button type="button" class="http-refresh-btn" id="http-refresh-btn" title="Ejecutar consulta GET al servidor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Consultar (GET)</span>
+        </button>`
+      : "";
+
+    banner.innerHTML = `
+      <div class="http-feedback-main">
+        <span class="http-method-badge ${methodClass}">${escapeHtml(upperMethod)}</span>
+        <span class="http-status-badge ${statusClass}">${escapeHtml(statusLabel)}</span>
+        <span class="http-feedback-message">${escapeHtml(message)}</span>
+      </div>
+      <div class="http-feedback-meta">
+        ${endpoint ? `<span class="http-endpoint">${escapeHtml(endpoint)}</span>` : ""}
+        <span class="http-time">${escapeHtml(timeStr)}</span>
+        ${refreshBtnHtml}
+      </div>
+    `;
+
+    // Reinicia la animación sutil de pulso para evidenciar el cambio en pantalla
+    void banner.offsetWidth;
+    banner.classList.add("pulse");
+
+    const refreshBtn = banner.querySelector("#http-refresh-btn");
+    if (refreshBtn && activeHttpRefreshHandler) {
+      refreshBtn.addEventListener("click", () => activeHttpRefreshHandler());
+    }
+  }
+
+  if (showToastNotification) {
+    showToast(message, getToastTypeFromStatus(status), {
+      method: upperMethod,
+      status,
+      statusText,
+      endpoint,
+    });
+  }
+}
+
+/**
+ * Construye un mensaje dinámico en español según el error capturado (HTTP o red).
+ */
+function reportHttpError(err, fallbackMethod, fallbackEndpoint, actionLabel) {
+  if (err instanceof ApiError) {
+    const statusLabel = formatHttpStatus(err.status, err.statusText);
+    showHttpFeedback({
+      method: err.method || fallbackMethod,
+      status: err.status,
+      statusText: err.statusText,
+      endpoint: err.endpoint || fallbackEndpoint,
+      message: `No se pudo ${actionLabel}: el servidor respondió ${statusLabel}.`,
+    });
+    return;
+  }
+
+  showHttpFeedback({
+    method: fallbackMethod,
+    status: null,
+    statusText: "Sin conexión",
+    endpoint: fallbackEndpoint,
+    message: `No se pudo ${actionLabel}: sin conexión con JSON Server en localhost:3000.`,
+  });
 }
 
 /**
@@ -848,15 +1080,28 @@ async function initEntityPage(entityName) {
   }
 
   /**
+   * Filtra `records` según el texto del buscador (incluyendo coincidencia exacta por ID).
+   */
+  function getFilteredRecords(rawQuery) {
+    const query = (rawQuery || "").trim().toLowerCase();
+    if (!query) return records;
+    return records.filter((item) => {
+      const idMatch =
+        item.id !== undefined && String(item.id).toLowerCase() === query;
+      const textMatch = config
+        .searchText(item, relationsData)
+        .toLowerCase()
+        .includes(query);
+      return idMatch || textMatch;
+    });
+  }
+
+  /**
    * Filtra `records` según el texto del buscador y vuelve a dibujar las filas en `<tbody>`.
    */
   function renderTable() {
-    const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
-    const filtered = query
-      ? records.filter((item) =>
-          config.searchText(item, relationsData).toLowerCase().includes(query),
-        )
-      : records;
+    const query = (searchInput ? searchInput.value : "").trim();
+    const filtered = getFilteredRecords(query);
 
     // Actualiza la píldora con el total de registros visibles
     if (countPill) {
@@ -870,13 +1115,17 @@ async function initEntityPage(entityName) {
 
     // Si no hay datos (o la búsqueda no encontró coincidencias), muestra mensaje vacío
     if (filtered.length === 0) {
+      const notFoundBadge = query
+        ? `<div style="margin-bottom: 10px;"><span class="http-status-badge status-4xx">GET · 404 Not Found</span></div>`
+        : "";
       tableBody.innerHTML = `
         <tr>
           <td colspan="${colCount}">
             <div class="empty-state">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              ${notFoundBadge}
               <h3>${query ? "Sin resultados para tu búsqueda" : `No hay ${config.plural} registrados`}</h3>
-              <p>${query ? "Intenta con otro término de búsqueda." : `Usa el formulario para crear el primer ${config.singular}.`}</p>
+              <p>${query ? `No se encontraron ${config.plural} para "${escapeHtml(query)}". Intenta con otro término.` : `Usa el formulario para crear el primer ${config.singular}.`}</p>
             </div>
           </td>
         </tr>
@@ -893,18 +1142,21 @@ async function initEntityPage(entityName) {
   /**
    * Carga desde JSON Server la colección principal y todas sus colecciones relacionadas
    * en paralelo usando `Promise.all`. Luego llena los <select> y dibuja la tabla.
+   * @param {{ silent?: boolean }} options - Si `silent` es true, no reemplaza la retroalimentación
+   *   HTTP recién mostrada por un POST/PATCH/DELETE.
    */
-  async function loadData() {
+  async function loadData({ silent = false } = {}) {
     try {
       const relPromises = (config.relations || []).map(async (relName) => {
-        relationsData[relName] = await api.getAll(relName);
+        const relRes = await api.getAll(relName);
+        relationsData[relName] = relRes.data || [];
       });
       // Ejecuta la petición principal y las relacionadas al mismo tiempo
-      const [mainData] = await Promise.all([
+      const [mainRes] = await Promise.all([
         api.getAll(entityName),
         ...relPromises,
       ]);
-      records = mainData;
+      records = mainRes.data || [];
       setApiStatus(true); // Marca conexión exitosa en el sidebar
 
       // Si la entidad tiene selects dependientes (cursos, matriculas, calificaciones), los llena
@@ -912,16 +1164,26 @@ async function initEntityPage(entityName) {
         config.populateSelects(form, relationsData);
       }
       renderTable();
+
+      if (!silent) {
+        const total = records.length;
+        showHttpFeedback({
+          method: mainRes.method,
+          status: mainRes.status,
+          statusText: mainRes.statusText,
+          endpoint: mainRes.endpoint,
+          message: `Consulta de ${config.plural} completada (${total} ${total === 1 ? "registro" : "registros"}).`,
+        });
+      }
     } catch (err) {
-      // Si json-server está apagado o devuelve error, muestra el estado offline
+      // Si json-server está apagado o devuelve error, muestra el estado offline y el código HTTP
       console.error(err);
       setApiStatus(false);
-      showToast(
-        "No se pudo conectar con JSON Server en localhost:3000",
-        "error",
-      );
+      reportHttpError(err, "GET", `/${entityName}`, `consultar ${config.plural}`);
     }
   }
+
+  registerHttpRefreshHandler(() => loadData({ silent: false }));
 
   // --- Evento SUBMIT del formulario (Crear o Actualizar) ---
   form.addEventListener("submit", async (e) => {
@@ -929,21 +1191,45 @@ async function initEntityPage(entityName) {
     const payload = config.readForm(form);
     submitBtn.disabled = true; // Deshabilita el botón mientras se procesa para evitar doble envío
 
+    const isEditing = editingId !== null;
+    const targetId = editingId;
+
     try {
-      if (editingId !== null) {
-        // Modo edición -> PATCH
-        await api.update(entityName, editingId, payload);
-        showToast(`Registro actualizado correctamente.`);
+      if (isEditing) {
+        // Modo edición -> PATCH (normalmente 200 OK)
+        const res = await api.update(entityName, targetId, payload);
+        showHttpFeedback({
+          method: res.method,
+          status: res.status,
+          statusText: res.statusText,
+          endpoint: res.endpoint,
+          message: `Registro de ${config.singular} #${targetId} actualizado correctamente.`,
+        });
       } else {
-        // Modo creación -> POST
-        await api.create(entityName, payload);
-        showToast(`Nuevo registro creado correctamente.`);
+        // Modo creación -> POST (normalmente 201 Created)
+        const res = await api.create(entityName, payload);
+        const createdId =
+          res.data && res.data.id !== undefined ? ` (ID: ${res.data.id})` : "";
+        showHttpFeedback({
+          method: res.method,
+          status: res.status,
+          statusText: res.statusText,
+          endpoint: res.endpoint,
+          message: `Nuevo ${config.singular} registrado correctamente${createdId}.`,
+        });
       }
       resetFormMode(); // Vuelve a modo creación y limpia el formulario
-      await loadData(); // Recarga los datos actualizados desde el servidor
+      await loadData({ silent: true }); // Refresca la tabla manteniendo visible el resultado del POST/PATCH
     } catch (err) {
       console.error(err);
-      showToast(err.message || "Ocurrió un error al guardar.", "error");
+      const method = isEditing ? "PATCH" : "POST";
+      const endpoint = isEditing
+        ? `/${entityName}/${encodeURIComponent(targetId)}`
+        : `/${entityName}`;
+      const action = isEditing
+        ? `actualizar ${config.singular}`
+        : `registrar ${config.singular}`;
+      reportHttpError(err, method, endpoint, action);
     } finally {
       submitBtn.disabled = false; // Reactiva el botón haya salido bien o mal
     }
@@ -957,9 +1243,101 @@ async function initEntityPage(entityName) {
     });
   }
 
-  // --- Evento INPUT del buscador (filtra en tiempo real sin llamar a la API) ---
+  // --- Evento INPUT / ENTER del buscador (consulta GET al servidor con soporte 200 OK / 404 Not Found) ---
+  let searchDebounceTimer = null;
+  let searchRequestSeq = 0;
+
+  async function executeSearchQuery(rawQuery) {
+    const query = (rawQuery || "").trim();
+    const currentSeq = ++searchRequestSeq;
+
+    if (!query) {
+      await loadData({ silent: false });
+      return;
+    }
+
+    try {
+      const mainRes = await api.getAll(entityName);
+      if (currentSeq !== searchRequestSeq) return; // Descarta respuestas obsoletas
+
+      records = mainRes.data || [];
+      setApiStatus(true);
+      renderTable();
+
+      const filtered = getFilteredRecords(query);
+      if (filtered.length > 0) {
+        showHttpFeedback({
+          method: mainRes.method,
+          status: mainRes.status,
+          statusText: mainRes.statusText,
+          endpoint: `/${entityName}?q=${encodeURIComponent(query)}`,
+          message: `Búsqueda de ${config.plural} completada: ${filtered.length} ${filtered.length === 1 ? "coincidencia" : "coincidencias"} para "${query}".`,
+        });
+        return;
+      }
+
+      // Sin coincidencias: consulta directa al recurso en JSON Server para obtener 404 Not Found real
+      try {
+        const directRes = await api.getById(entityName, query);
+        if (currentSeq !== searchRequestSeq) return;
+        if (directRes.data) {
+          showHttpFeedback({
+            method: directRes.method,
+            status: directRes.status,
+            statusText: directRes.statusText,
+            endpoint: directRes.endpoint,
+            message: `Registro de ${config.singular} encontrado para "${query}".`,
+          });
+        }
+      } catch (notFoundErr) {
+        if (currentSeq !== searchRequestSeq) return;
+        if (notFoundErr instanceof ApiError) {
+          setApiStatus(true);
+          showHttpFeedback({
+            method: notFoundErr.method || "GET",
+            status: notFoundErr.status,
+            statusText: notFoundErr.statusText,
+            endpoint: notFoundErr.endpoint,
+            message: `No se encontraron ${config.plural} para "${query}" (${formatHttpStatus(notFoundErr.status, notFoundErr.statusText)}).`,
+          });
+        } else {
+          setApiStatus(false);
+          reportHttpError(
+            notFoundErr,
+            "GET",
+            `/${entityName}/${encodeURIComponent(query)}`,
+            `buscar ${config.plural}`,
+          );
+        }
+      }
+    } catch (err) {
+      if (currentSeq !== searchRequestSeq) return;
+      console.error(err);
+      if (err instanceof ApiError) {
+        setApiStatus(true);
+      } else {
+        setApiStatus(false);
+      }
+      reportHttpError(err, "GET", `/${entityName}`, `buscar ${config.plural}`);
+    }
+  }
+
   if (searchInput) {
-    searchInput.addEventListener("input", renderTable);
+    searchInput.addEventListener("input", () => {
+      renderTable(); // Filtrado inmediato en pantalla
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        executeSearchQuery(searchInput.value);
+      }, 450);
+    });
+
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        clearTimeout(searchDebounceTimer);
+        executeSearchQuery(searchInput.value);
+      }
+    });
   }
 
   // --- Delegación de eventos CLICK en la tabla (Editar y Eliminar) ---
@@ -972,9 +1350,29 @@ async function initEntityPage(entityName) {
     const id = btn.dataset.id; // ID del registro en esa fila
 
     if (action === "edit") {
-      // Busca el registro en memoria y lo carga en el formulario
-      const item = records.find((r) => String(r.id) === String(id));
-      if (item) enterEditMode(item);
+      // Consulta el registro actualizado en el servidor (GET /:id -> 200 OK o 404 Not Found)
+      try {
+        const res = await api.getById(entityName, id);
+        if (res.data) {
+          enterEditMode(res.data);
+          showHttpFeedback({
+            method: res.method,
+            status: res.status,
+            statusText: res.statusText,
+            endpoint: res.endpoint,
+            message: `Registro de ${config.singular} #${id} cargado para edición.`,
+          });
+        }
+      } catch (err) {
+        console.error(err);
+        if (!(err instanceof ApiError)) setApiStatus(false);
+        reportHttpError(
+          err,
+          "GET",
+          `/${entityName}/${encodeURIComponent(id)}`,
+          `consultar ${config.singular} #${id}`,
+        );
+      }
     } else if (action === "delete") {
       // Pide confirmación antes de borrar
       const confirmed = await showConfirmModal(
@@ -984,14 +1382,25 @@ async function initEntityPage(entityName) {
       if (!confirmed) return;
 
       try {
-        await api.remove(entityName, id); // Envía DELETE al servidor
+        const res = await api.remove(entityName, id); // Envía DELETE al servidor
         // Si justo se estaba editando el registro eliminado, sale de modo edición
         if (String(editingId) === String(id)) resetFormMode();
-        showToast("Registro eliminado correctamente.");
-        await loadData(); // Refresca la tabla
+        showHttpFeedback({
+          method: res.method,
+          status: res.status,
+          statusText: res.statusText,
+          endpoint: res.endpoint,
+          message: `Registro de ${config.singular} #${id} eliminado correctamente.`,
+        });
+        await loadData({ silent: true }); // Refresca la tabla manteniendo visible el resultado del DELETE
       } catch (err) {
         console.error(err);
-        showToast("No se pudo eliminar el registro.", "error");
+        reportHttpError(
+          err,
+          "DELETE",
+          `/${entityName}/${encodeURIComponent(id)}`,
+          `eliminar ${config.singular}`,
+        );
       }
     }
   });
@@ -1021,37 +1430,57 @@ async function initDashboard() {
     "matriculas",
     "calificaciones",
   ];
-  try {
-    // Dispara las 6 peticiones GET en paralelo
-    const results = await Promise.all(entities.map((e) => api.getAll(e)));
-    setApiStatus(true);
 
-    // Suma registros totales y actualiza cada contador `count-<entidad>`
-    let totalRecords = 0;
-    entities.forEach((entity, idx) => {
-      const list = results[idx] || [];
-      totalRecords += list.length;
-      const el = document.getElementById(`count-${entity}`);
-      if (el) el.textContent = list.length;
-    });
+  async function loadDashboard() {
+    try {
+      // Dispara las 6 peticiones GET en paralelo
+      const responses = await Promise.all(entities.map((e) => api.getAll(e)));
+      setApiStatus(true);
 
-    const totalEl = document.getElementById("total-records");
-    if (totalEl) totalEl.textContent = `${totalRecords} registros totales`;
+      // Suma registros totales y actualiza cada contador `count-<entidad>`
+      let totalRecords = 0;
+      entities.forEach((entity, idx) => {
+        const list = (responses[idx] && responses[idx].data) || [];
+        totalRecords += list.length;
+        const el = document.getElementById(`count-${entity}`);
+        if (el) el.textContent = list.length;
+      });
 
-    // Calcula el promedio de las calificaciones (índice 5 = "calificaciones")
-    const calificaciones = results[5] || [];
-    const avgEl = document.getElementById("avg-nota");
-    if (avgEl && calificaciones.length > 0) {
-      const sum = calificaciones.reduce(
-        (acc, c) => acc + (Number(c.nota) || 0),
-        0,
-      );
-      avgEl.textContent = (sum / calificaciones.length).toFixed(2);
+      const totalEl = document.getElementById("total-records");
+      if (totalEl) totalEl.textContent = `${totalRecords} registros totales`;
+
+      // Calcula el promedio de las calificaciones (índice 5 = "calificaciones")
+      const calificaciones = (responses[5] && responses[5].data) || [];
+      const avgEl = document.getElementById("avg-nota");
+      if (avgEl) {
+        if (calificaciones.length > 0) {
+          const sum = calificaciones.reduce(
+            (acc, c) => acc + (Number(c.nota) || 0),
+            0,
+          );
+          avgEl.textContent = (sum / calificaciones.length).toFixed(2);
+        } else {
+          avgEl.textContent = "—";
+        }
+      }
+
+      const firstRes = responses[0];
+      showHttpFeedback({
+        method: firstRes.method,
+        status: firstRes.status,
+        statusText: firstRes.statusText,
+        endpoint: `/${entities.length} módulos`,
+        message: `Consulta general completada (${totalRecords} registros en ${entities.length} módulos).`,
+      });
+    } catch (err) {
+      console.error(err);
+      setApiStatus(false);
+      reportHttpError(err, "GET", "/dashboard", "consultar el panel general");
     }
-  } catch (err) {
-    console.error(err);
-    setApiStatus(false);
   }
+
+  registerHttpRefreshHandler(loadDashboard);
+  await loadDashboard();
 }
 
 // ============================================================================

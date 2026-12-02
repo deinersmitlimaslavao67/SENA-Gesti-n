@@ -66,25 +66,27 @@
       "fechaNacimiento": "2004-01-10",
       "ciudad": "Neiva",
       "estado": "Inactivo"
+    },
+    {
+      "documento": "1234567890'",
+      "nombres": "dsfh",
+      "apellidos": "adsfg",
+      "correo": "sexoanal@gmail.com",
+      "telefono": "213456123467",
+      "fechaNacimiento": "2256-12-12",
+      "ciudad": "vhjgdyutseraf",
+      "estado": "Activo",
+      "id": "qySW7l3K0S8"
     }
   ],
   "instructores": [
     {
       "id": "1",
-      "documento": "12345678",
+      "documento": "12345678999",
       "nombres": "Carlos",
       "apellidos": "Ramírez",
       "correo": "carlos.ramirez@example.com",
       "especialidad": "Desarrollo de Software",
-      "estado": true
-    },
-    {
-      "id": "2",
-      "documento": "87654321",
-      "nombres": "Laura",
-      "apellidos": "Martínez",
-      "correo": "laura.martinez@example.com",
-      "especialidad": "Bases de Datos",
       "estado": true
     }
   ],

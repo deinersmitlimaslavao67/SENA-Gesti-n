@@ -58,9 +58,15 @@
                   </div>
                 </div>
 
-                <div class="form-group">
-                  <label for="correo">Correo electrónico <span class="req">*</span></label>
-                  <input type="email" id="correo" name="correo" class="form-control" placeholder="instructor@ejemplo.com" maxlength="100" required>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="correo">Correo electrónico <span class="req">*</span></label>
+                    <input type="email" id="correo" name="correo" class="form-control" placeholder="instructor@ejemplo.com" maxlength="100" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de nacimiento <span class="req">*</span></label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="form-control" min="1930-01-01" required>
+                  </div>
                 </div>
 
                 <div class="form-group">
@@ -100,6 +106,7 @@
                   <tr>
                     <th>Instructor</th>
                     <th>Correo</th>
+                    <th>Nacimiento</th>
                     <th>Especialidad</th>
                     <th>Estado</th>
                     <th style="text-align: right;">Acciones</th>

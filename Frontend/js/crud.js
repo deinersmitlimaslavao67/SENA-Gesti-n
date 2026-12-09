@@ -505,6 +505,9 @@ async function initEntityPage(entityName) {
   if (typeof attachCharacterCounters === "function") {
     attachCharacterCounters(form);
   }
+  if (typeof applyAgeDateConstraints === "function") {
+    applyAgeDateConstraints(form, entityName);
+  }
   resetFormMode();
   await loadData();
 }

@@ -5,6 +5,77 @@
  * Requiere: api.js
  */
 
+// Edades mínimas exigidas por normativa SENA Colombia
+const MIN_AGE_BY_ENTITY = {
+  aprendices: 14,
+  instructores: 18,
+};
+const MAX_AGE_YEARS = 100;
+
+/**
+ * Formatea una fecha local como YYYY-MM-DD para inputs <input type="date">.
+ */
+function toIsoDateLocal(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/**
+ * Calcula la edad exacta en años cumplidos a partir de una fecha YYYY-MM-DD.
+ */
+function calculateAge(dateStr) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const today = new Date();
+  let age = today.getFullYear() - year;
+  const monthDiff = today.getMonth() + 1 - month;
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < day)) {
+    age--;
+  }
+  return age;
+}
+
+/**
+ * Configura dinámicamente `min` y `max` en el selector de fecha de nacimiento
+ * para bloquear desde el calendario fechas menores a la edad mínima exigida.
+ */
+function applyAgeDateConstraints(form, entityName) {
+  if (!form || !MIN_AGE_BY_ENTITY[entityName]) return;
+  const input = form.querySelector('input[name="fechaNacimiento"]');
+  if (!input) return;
+
+  const minAge = MIN_AGE_BY_ENTITY[entityName];
+  const today = new Date();
+
+  const maxDate = new Date(
+    today.getFullYear() - minAge,
+    today.getMonth(),
+    today.getDate(),
+  );
+  const minDate = new Date(
+    today.getFullYear() - MAX_AGE_YEARS,
+    today.getMonth(),
+    today.getDate(),
+  );
+
+  const maxStr = toIsoDateLocal(maxDate);
+  const minStr = toIsoDateLocal(minDate);
+
+  input.max = maxStr;
+  input.min = minStr;
+  input.title = `Edad mínima requerida: ${minAge} años cumplidos (fecha hasta ${maxStr}).`;
+
+  const group = input.closest(".form-group");
+  if (group && !group.querySelector(".field-hint")) {
+    const hint = document.createElement("span");
+    hint.className = "field-hint";
+    hint.textContent = `Edad mínima: ${minAge} años cumplidos (máx. ${maxStr})`;
+    group.appendChild(hint);
+  }
+}
+
 /**
  * Crea contadores dinámicos ("0 / 80") para todos los inputs y textareas
  * de un formulario que definan el atributo `maxlength`.
@@ -112,11 +183,22 @@ function validateBeforeSave(
       if (!/^\d{7,15}$/.test(payload.telefono)) {
         return fail("El teléfono debe contener únicamente entre 7 y 15 dígitos.");
       }
-      if (payload.fechaNacimiento) {
-        const today = new Date().toISOString().slice(0, 10);
-        if (payload.fechaNacimiento > today) {
-          return fail("La fecha de nacimiento no puede ser una fecha futura.");
-        }
+      if (!payload.fechaNacimiento) {
+        return fail("Debes ingresar la fecha de nacimiento del aprendiz.");
+      }
+      const aprAge = calculateAge(payload.fechaNacimiento);
+      if (aprAge === null || aprAge < 0) {
+        return fail("La fecha de nacimiento no puede ser una fecha futura.");
+      }
+      if (aprAge < MIN_AGE_BY_ENTITY.aprendices) {
+        return fail(
+          `El aprendiz debe tener al menos ${MIN_AGE_BY_ENTITY.aprendices} años cumplidos para estudiar (edad actual: ${aprAge} años).`,
+        );
+      }
+      if (aprAge > MAX_AGE_YEARS) {
+        return fail(
+          `La fecha de nacimiento excede el límite permitido (${MAX_AGE_YEARS} años).`,
+        );
       }
       const dupDoc = records.find(
         (a) =>
@@ -144,6 +226,23 @@ function validateBeforeSave(
     case "instructores": {
       if (!/^\d{6,15}$/.test(payload.documento)) {
         return fail("El documento debe contener únicamente entre 6 y 15 dígitos.");
+      }
+      if (!payload.fechaNacimiento) {
+        return fail("Debes ingresar la fecha de nacimiento del instructor.");
+      }
+      const instAge = calculateAge(payload.fechaNacimiento);
+      if (instAge === null || instAge < 0) {
+        return fail("La fecha de nacimiento no puede ser una fecha futura.");
+      }
+      if (instAge < MIN_AGE_BY_ENTITY.instructores) {
+        return fail(
+          `El instructor debe tener al menos ${MIN_AGE_BY_ENTITY.instructores} años cumplidos (mayoría de edad laboral) para ejercer (edad actual: ${instAge} años).`,
+        );
+      }
+      if (instAge > MAX_AGE_YEARS) {
+        return fail(
+          `La fecha de nacimiento excede el límite permitido (${MAX_AGE_YEARS} años).`,
+        );
       }
       const dupDoc = records.find(
         (i) =>
@@ -203,6 +302,14 @@ function validateBeforeSave(
         return conflict(
           `No se puede matricular a ${apr.nombres} ${apr.apellidos} porque su estado es "${apr.estado}".`,
         );
+      }
+      if (editingId === null && apr.fechaNacimiento) {
+        const aprMatAge = calculateAge(apr.fechaNacimiento);
+        if (aprMatAge !== null && aprMatAge < MIN_AGE_BY_ENTITY.aprendices) {
+          return conflict(
+            `No se puede matricular a ${apr.nombres} ${apr.apellidos} porque tiene ${aprMatAge} años y la edad mínima para estudiar es ${MIN_AGE_BY_ENTITY.aprendices} años.`,
+          );
+        }
       }
       if (
         editingId === null &&

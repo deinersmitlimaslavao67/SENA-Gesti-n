@@ -144,6 +144,7 @@ const ENTITY_CONFIGS = {
         nombres: form.nombres.value.trim(),
         apellidos: form.apellidos.value.trim(),
         correo: form.correo.value.trim(),
+        fechaNacimiento: form.fechaNacimiento.value,
         especialidad: form.especialidad.value.trim(),
         estado: form.estado.checked,
       };
@@ -153,6 +154,7 @@ const ENTITY_CONFIGS = {
       form.nombres.value = item.nombres || "";
       form.apellidos.value = item.apellidos || "";
       form.correo.value = item.correo || "";
+      form.fechaNacimiento.value = item.fechaNacimiento || "";
       form.especialidad.value = item.especialidad || "";
       form.estado.checked =
         item.estado !== undefined ? Boolean(item.estado) : true;
@@ -167,13 +169,14 @@ const ENTITY_CONFIGS = {
           <div class="cell-secondary">Doc: ${escapeHtml(item.documento || "—")}</div>
         </td>
         <td>${escapeHtml(item.correo || "—")}</td>
+        <td>${escapeHtml(item.fechaNacimiento || "—")}</td>
         <td><span class="badge badge-info">${escapeHtml(item.especialidad || "—")}</span></td>
         <td>${estadoBadge}</td>
         <td>${renderActionButtons(item.id)}</td>
       `;
     },
     searchText(item) {
-      return `${item.documento || ""} ${item.nombres || ""} ${item.apellidos || ""} ${item.correo || ""} ${item.especialidad || ""}`;
+      return `${item.documento || ""} ${item.nombres || ""} ${item.apellidos || ""} ${item.correo || ""} ${item.fechaNacimiento || ""} ${item.especialidad || ""}`;
     },
   },
 

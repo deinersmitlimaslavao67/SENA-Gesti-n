@@ -289,7 +289,7 @@
       "apellidos": "Pérez López",
       "correo": "juan.perez1@sena.edu.co",
       "telefono": "3101000000",
-      "fechaNacimiento": "1997-01-01",
+      "fechaNacimiento": "2026-12-01",
       "ciudad": "Neiva",
       "estado": "Activo"
     },
@@ -675,6 +675,7 @@
       "nombres": "Carlos",
       "apellidos": "Ramírez",
       "correo": "carlos.ramirez@misena.edu.co",
+      "fechaNacimiento": "1974-01-01",
       "especialidad": "Desarrollo de Software",
       "estado": true
     },
@@ -684,6 +685,7 @@
       "nombres": "Ana María",
       "apellidos": "Villalobos",
       "correo": "ana.villalobos@misena.edu.co",
+      "fechaNacimiento": "1975-02-02",
       "especialidad": "Bases de Datos",
       "estado": true
     },
@@ -693,6 +695,7 @@
       "nombres": "Jorge Luis",
       "apellidos": "Mendoza",
       "correo": "jorge.mendoza@misena.edu.co",
+      "fechaNacimiento": "1976-03-03",
       "especialidad": "Desarrollo Web Frontend",
       "estado": true
     },
@@ -702,6 +705,7 @@
       "nombres": "Claudia Patricia",
       "apellidos": "Caicedo",
       "correo": "claudia.caicedo@misena.edu.co",
+      "fechaNacimiento": "1977-04-04",
       "especialidad": "Arquitectura Backend",
       "estado": true
     },
@@ -711,6 +715,7 @@
       "nombres": "Ricardo",
       "apellidos": "Quintero",
       "correo": "ricardo.quintero@misena.edu.co",
+      "fechaNacimiento": "1978-05-05",
       "especialidad": "Ciberseguridad",
       "estado": true
     },
@@ -720,6 +725,7 @@
       "nombres": "Mónica Liliana",
       "apellidos": "Arias",
       "correo": "monica.arias@misena.edu.co",
+      "fechaNacimiento": "1979-06-06",
       "especialidad": "Redes y Telecomunicaciones",
       "estado": true
     },
@@ -729,6 +735,7 @@
       "nombres": "Fernando",
       "apellidos": "Giraldo",
       "correo": "fernando.giraldo@misena.edu.co",
+      "fechaNacimiento": "1980-07-07",
       "especialidad": "Analítica de Datos",
       "estado": true
     },
@@ -738,6 +745,7 @@
       "nombres": "Beatriz Elena",
       "apellidos": "Palacios",
       "correo": "beatriz.palacios@misena.edu.co",
+      "fechaNacimiento": "1981-08-08",
       "especialidad": "Inteligencia Artificial",
       "estado": true
     },
@@ -747,6 +755,7 @@
       "nombres": "Gustavo Adolfo",
       "apellidos": "Bermúdez",
       "correo": "gustavo.bermudez@misena.edu.co",
+      "fechaNacimiento": "1982-09-09",
       "especialidad": "Diseño UX/UI",
       "estado": true
     },
@@ -756,6 +765,7 @@
       "nombres": "Sandra Milena",
       "apellidos": "Tovar",
       "correo": "sandra.tovar@misena.edu.co",
+      "fechaNacimiento": "1983-10-10",
       "especialidad": "Computación en la Nube",
       "estado": false
     },
@@ -765,6 +775,7 @@
       "nombres": "Héctor Fabio",
       "apellidos": "Serrano",
       "correo": "hector.serrano@misena.edu.co",
+      "fechaNacimiento": "1984-11-11",
       "especialidad": "Contabilidad y Finanzas",
       "estado": true
     },
@@ -774,6 +785,7 @@
       "nombres": "Diana Carolina",
       "apellidos": "Chacón",
       "correo": "diana.chacon@misena.edu.co",
+      "fechaNacimiento": "1985-12-12",
       "especialidad": "Gestión Empresarial",
       "estado": true
     },
@@ -783,6 +795,7 @@
       "nombres": "Álvaro José",
       "apellidos": "Peñaloza",
       "correo": "alvaro.penaloza@misena.edu.co",
+      "fechaNacimiento": "1986-01-13",
       "especialidad": "Logística y Cadena de Suministro",
       "estado": true
     },
@@ -792,6 +805,7 @@
       "nombres": "Liliana Marcela",
       "apellidos": "Arango",
       "correo": "liliana.arango@misena.edu.co",
+      "fechaNacimiento": "1987-02-14",
       "especialidad": "Talento Humano",
       "estado": true
     },
@@ -801,6 +815,7 @@
       "nombres": "Mauricio",
       "apellidos": "Cifuentes",
       "correo": "mauricio.cifuentes@misena.edu.co",
+      "fechaNacimiento": "1988-03-15",
       "especialidad": "Electrónica Industrial",
       "estado": true
     },
@@ -810,6 +825,7 @@
       "nombres": "Patricia",
       "apellidos": "Rincón",
       "correo": "patricia.rincon@misena.edu.co",
+      "fechaNacimiento": "1989-04-16",
       "especialidad": "Automatización y Control",
       "estado": true
     },
@@ -819,6 +835,7 @@
       "nombres": "Edgar Antonio",
       "apellidos": "Becerra",
       "correo": "edgar.becerra@misena.edu.co",
+      "fechaNacimiento": "1990-05-17",
       "especialidad": "Mecatrónica",
       "estado": true
     },
@@ -828,6 +845,7 @@
       "nombres": "Yolanda",
       "apellidos": "Londoño",
       "correo": "yolanda.londono@misena.edu.co",
+      "fechaNacimiento": "1991-06-18",
       "especialidad": "Marketing Digital",
       "estado": true
     },
@@ -837,6 +855,7 @@
       "nombres": "César Augusto",
       "apellidos": "Cabrera",
       "correo": "cesar.cabrera@misena.edu.co",
+      "fechaNacimiento": "1992-07-19",
       "especialidad": "Producción Multimedia",
       "estado": true
     },
@@ -846,6 +865,7 @@
       "nombres": "Martha Lucía",
       "apellidos": "Duran",
       "correo": "martha.duran@misena.edu.co",
+      "fechaNacimiento": "1993-08-20",
       "especialidad": "Seguridad y Salud en el Trabajo",
       "estado": false
     },
@@ -855,6 +875,7 @@
       "nombres": "Luis Eduardo",
       "apellidos": "Cuéllar",
       "correo": "luis.cuellar@misena.edu.co",
+      "fechaNacimiento": "1994-09-21",
       "especialidad": "Gestión Ambiental",
       "estado": true
     },
@@ -864,6 +885,7 @@
       "nombres": "Adriana",
       "apellidos": "Moncada",
       "correo": "adriana.moncada@misena.edu.co",
+      "fechaNacimiento": "1995-10-22",
       "especialidad": "Agroindustria",
       "estado": true
     },
@@ -873,6 +895,7 @@
       "nombres": "Hernán Darío",
       "apellidos": "Valbuena",
       "correo": "hernan.valbuena@misena.edu.co",
+      "fechaNacimiento": "1996-11-23",
       "especialidad": "Gastronomía",
       "estado": true
     },
@@ -882,6 +905,7 @@
       "nombres": "Gloria Inés",
       "apellidos": "Forero",
       "correo": "gloria.forero@misena.edu.co",
+      "fechaNacimiento": "1997-12-24",
       "especialidad": "Turismo Sostenible",
       "estado": true
     },
@@ -891,6 +915,7 @@
       "nombres": "Ramiro",
       "apellidos": "Castañeda",
       "correo": "ramiro.castaneda@misena.edu.co",
+      "fechaNacimiento": "1974-01-25",
       "especialidad": "Inglés Técnico",
       "estado": true
     },
@@ -900,6 +925,7 @@
       "nombres": "Esperanza",
       "apellidos": "Prada",
       "correo": "esperanza.prada@misena.edu.co",
+      "fechaNacimiento": "1975-02-26",
       "especialidad": "Emprendimiento",
       "estado": true
     },
@@ -909,6 +935,7 @@
       "nombres": "Javier Mauricio",
       "apellidos": "Sarmiento",
       "correo": "javier.sarmiento@misena.edu.co",
+      "fechaNacimiento": "1976-03-27",
       "especialidad": "Gestión de Proyectos Ágiles",
       "estado": true
     },
@@ -918,6 +945,7 @@
       "nombres": "Sonia",
       "apellidos": "Márquez",
       "correo": "sonia.marquez@misena.edu.co",
+      "fechaNacimiento": "1977-04-01",
       "especialidad": "Pruebas de Software QA",
       "estado": true
     },
@@ -927,6 +955,7 @@
       "nombres": "Germán",
       "apellidos": "Galindo",
       "correo": "german.galindo@misena.edu.co",
+      "fechaNacimiento": "1978-05-02",
       "especialidad": "DevOps y Contenedores",
       "estado": true
     },
@@ -936,6 +965,7 @@
       "nombres": "Nubia",
       "apellidos": "Tamayo",
       "correo": "nubia.tamayo@misena.edu.co",
+      "fechaNacimiento": "1979-06-03",
       "especialidad": "Desarrollo Móvil",
       "estado": false
     },
@@ -945,6 +975,7 @@
       "nombres": "Rodrigo",
       "apellidos": "Barrera",
       "correo": "rodrigo.barrera@misena.edu.co",
+      "fechaNacimiento": "1980-07-04",
       "especialidad": "Comercio Exterior",
       "estado": true
     },
@@ -954,6 +985,7 @@
       "nombres": "Marisol",
       "apellidos": "Restrepo",
       "correo": "marisol.restrepo@misena.edu.co",
+      "fechaNacimiento": "1981-08-05",
       "especialidad": "Administración Documental",
       "estado": true
     },
@@ -963,6 +995,7 @@
       "nombres": "Alexander",
       "apellidos": "Calderón",
       "correo": "alexander.calderon@misena.edu.co",
+      "fechaNacimiento": "1982-09-06",
       "especialidad": "Energías Renovables",
       "estado": true
     },
@@ -972,6 +1005,7 @@
       "nombres": "Viviana",
       "apellidos": "Naranjo",
       "correo": "viviana.naranjo@misena.edu.co",
+      "fechaNacimiento": "1983-10-07",
       "especialidad": "Diseño Industrial",
       "estado": true
     },
@@ -981,6 +1015,7 @@
       "nombres": "Pedro Pablo",
       "apellidos": "Bolaños",
       "correo": "pedro.bolanos@misena.edu.co",
+      "fechaNacimiento": "1984-11-08",
       "especialidad": "Animación Digital",
       "estado": true
     }
@@ -1869,6 +1904,174 @@
       "endpoint": "/6 módulos",
       "mensaje": "Consulta general completada (210 registros en 6 módulos).",
       "id": "BKXYXyDwed8"
+    },
+    {
+      "logKey": "1796849071882-lx9vf",
+      "timestamp": "2026-12-09T20:44:31.882Z",
+      "fechaHora": "09/12/2026, 15:44:31",
+      "modulo": "dashboard",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/6 módulos",
+      "mensaje": "Consulta general completada (210 registros en 6 módulos).",
+      "id": "7641T_-n87I"
+    },
+    {
+      "logKey": "1796849075363-k7yz6",
+      "timestamp": "2026-12-09T20:44:35.363Z",
+      "fechaHora": "09/12/2026, 15:44:35",
+      "modulo": "dashboard",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/6 módulos",
+      "mensaje": "Consulta general completada (210 registros en 6 módulos).",
+      "id": "8qptTA0fTJ4"
+    },
+    {
+      "logKey": "1796849076017-efw0c",
+      "timestamp": "2026-12-09T20:44:36.017Z",
+      "fechaHora": "09/12/2026, 15:44:36",
+      "modulo": "dashboard",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/6 módulos",
+      "mensaje": "Consulta general completada (210 registros en 6 módulos).",
+      "id": "FBzhdlJHHkA"
+    },
+    {
+      "logKey": "1796849079267-lcxuv",
+      "timestamp": "2026-12-09T20:44:39.267Z",
+      "fechaHora": "09/12/2026, 15:44:39",
+      "modulo": "programas",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/programas",
+      "mensaje": "Consulta de programas completada (35 registros).",
+      "id": "1KtOU_u6Onc"
+    },
+    {
+      "logKey": "1796852988296-nepo2",
+      "timestamp": "2026-12-09T21:49:48.296Z",
+      "fechaHora": "09/12/2026, 16:49:48",
+      "modulo": "aprendices",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/aprendices",
+      "mensaje": "Consulta de aprendices completada (35 registros).",
+      "id": "X8P30-IeBFE"
+    },
+    {
+      "logKey": "1796852993374-tlgs5",
+      "timestamp": "2026-12-09T21:49:53.374Z",
+      "fechaHora": "09/12/2026, 16:49:53",
+      "modulo": "aprendices",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/aprendices/1",
+      "mensaje": "Registro de aprendiz #1 cargado para edición.",
+      "id": "-_t90CEoLgo"
+    },
+    {
+      "logKey": "1796853010795-wvbr0",
+      "timestamp": "2026-12-09T21:50:10.795Z",
+      "fechaHora": "09/12/2026, 16:50:10",
+      "modulo": "aprendices",
+      "metodo": "PATCH",
+      "status": 400,
+      "statusText": "400 Bad Request",
+      "endpoint": "/aprendices/1",
+      "mensaje": "La fecha de nacimiento no puede ser una fecha futura.",
+      "id": "Yj8ipOh3Rxs"
+    },
+    {
+      "logKey": "1796853019359-73jeh",
+      "timestamp": "2026-12-09T21:50:19.359Z",
+      "fechaHora": "09/12/2026, 16:50:19",
+      "modulo": "aprendices",
+      "metodo": "PATCH",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/aprendices/1",
+      "mensaje": "Registro de aprendiz #1 actualizado correctamente.",
+      "id": "471DAZW8Isw"
+    },
+    {
+      "logKey": "1796853360956-0osi7",
+      "timestamp": "2026-12-09T21:56:00.956Z",
+      "fechaHora": "09/12/2026, 16:56:00",
+      "modulo": "aprendices",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/aprendices",
+      "mensaje": "Consulta de aprendices completada (35 registros).",
+      "id": "kAcI7_FZ-U0"
+    },
+    {
+      "logKey": "1796853362788-y2xeu",
+      "timestamp": "2026-12-09T21:56:02.788Z",
+      "fechaHora": "09/12/2026, 16:56:02",
+      "modulo": "aprendices",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/aprendices/1",
+      "mensaje": "Registro de aprendiz #1 cargado para edición.",
+      "id": "-sBlSF29i8I"
+    },
+    {
+      "logKey": "1796853374804-v6e6r",
+      "timestamp": "2026-12-09T21:56:14.804Z",
+      "fechaHora": "09/12/2026, 16:56:14",
+      "modulo": "instructores",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/instructores",
+      "mensaje": "Consulta de instructores completada (35 registros).",
+      "id": "e6-bHylNI0k"
+    },
+    {
+      "logKey": "1796853376549-a54k8",
+      "timestamp": "2026-12-09T21:56:16.549Z",
+      "fechaHora": "09/12/2026, 16:56:16",
+      "modulo": "instructores",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/instructores/1",
+      "mensaje": "Registro de instructor #1 cargado para edición.",
+      "id": "tmT0CqIfRL4"
+    },
+    {
+      "logKey": "1796853396883-vg6hb",
+      "timestamp": "2026-12-09T21:56:36.883Z",
+      "fechaHora": "09/12/2026, 16:56:36",
+      "modulo": "programas",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/programas",
+      "mensaje": "Consulta de programas completada (35 registros).",
+      "id": "f6qfxKFis4E"
+    },
+    {
+      "logKey": "1796853397621-q45pc",
+      "timestamp": "2026-12-09T21:56:37.621Z",
+      "fechaHora": "09/12/2026, 16:56:37",
+      "modulo": "aprendices",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/aprendices",
+      "mensaje": "Consulta de aprendices completada (35 registros).",
+      "id": "acEM_7eArQE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

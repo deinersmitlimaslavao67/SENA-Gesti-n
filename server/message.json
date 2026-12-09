@@ -17,65 +17,971 @@
       "estado": true
     },
     {
-      "nombre": "sexo",
-      "id": "A2raMW5ayuM",
-      "codigo": "SEX",
+      "id": "3",
+      "nombre": "Gestión de Redes de Datos",
+      "codigo": "GRD",
       "nivel": "Tecnólogo",
       "duracion": 24,
       "estado": true
     },
     {
-      "nombre": "Farmear Aura",
-      "codigo": "FA",
+      "id": "4",
+      "nombre": "Diseño e Integración de Multimedia",
+      "codigo": "DIM",
       "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "5",
+      "nombre": "Programación de Software",
+      "codigo": "PSW",
+      "nivel": "Técnico",
+      "duracion": 12,
+      "estado": true
+    },
+    {
+      "id": "6",
+      "nombre": "Sistemas Teleinformáticos",
+      "codigo": "STI",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": true
+    },
+    {
+      "id": "7",
+      "nombre": "Ciberseguridad Aplicada",
+      "codigo": "CIB",
+      "nivel": "Especialización",
       "duracion": 6,
-      "estado": true,
-      "id": "0m3jfaNcCnk"
+      "estado": true
+    },
+    {
+      "id": "8",
+      "nombre": "Desarrollo de Aplicaciones Móviles",
+      "codigo": "DAM",
+      "nivel": "Especialización",
+      "duracion": 6,
+      "estado": true
+    },
+    {
+      "id": "9",
+      "nombre": "Administración de Bases de Datos",
+      "codigo": "ABD",
+      "nivel": "Especialización",
+      "duracion": 6,
+      "estado": true
+    },
+    {
+      "id": "10",
+      "nombre": "Contabilidad y Finanzas",
+      "codigo": "CYF",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "11",
+      "nombre": "Gestión Administrativa",
+      "codigo": "GAD",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "12",
+      "nombre": "Gestión del Talento Humano",
+      "codigo": "GTH",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "13",
+      "nombre": "Gestión Logística",
+      "codigo": "GLO",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "14",
+      "nombre": "Gestión Empresarial",
+      "codigo": "GEM",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "15",
+      "nombre": "Asistencia Administrativa",
+      "codigo": "AAD",
+      "nivel": "Técnico",
+      "duracion": 12,
+      "estado": true
+    },
+    {
+      "id": "16",
+      "nombre": "Recursos Humanos",
+      "codigo": "RHU",
+      "nivel": "Técnico",
+      "duracion": 12,
+      "estado": true
+    },
+    {
+      "id": "17",
+      "nombre": "Mantenimiento de Equipos de Cómputo",
+      "codigo": "MEC",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": true
+    },
+    {
+      "id": "18",
+      "nombre": "Electricidad Industrial",
+      "codigo": "EIN",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "19",
+      "nombre": "Automatización Industrial",
+      "codigo": "AIN",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "20",
+      "nombre": "Mecatrónica Industrial",
+      "codigo": "MIN",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "21",
+      "nombre": "Diseño Gráfico Digital",
+      "codigo": "DGD",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": true
+    },
+    {
+      "id": "22",
+      "nombre": "Producción de Multimedia",
+      "codigo": "PMU",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "23",
+      "nombre": "Animación 3D",
+      "codigo": "A3D",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "24",
+      "nombre": "Marketing Digital",
+      "codigo": "MKD",
+      "nivel": "Técnico",
+      "duracion": 12,
+      "estado": true
+    },
+    {
+      "id": "25",
+      "nombre": "Comercio Internacional",
+      "codigo": "CIN",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "26",
+      "nombre": "Seguridad y Salud en el Trabajo",
+      "codigo": "SST",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "27",
+      "nombre": "Control Ambiental",
+      "codigo": "CAM",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "28",
+      "nombre": "Producción Agropecuaria Ecológica",
+      "codigo": "PAE",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "29",
+      "nombre": "Procesamiento de Alimentos",
+      "codigo": "PAL",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "30",
+      "nombre": "Gastronomía Colombiana",
+      "codigo": "GCO",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": true
+    },
+    {
+      "id": "31",
+      "nombre": "Guianza Turística",
+      "codigo": "GTU",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": "32",
+      "nombre": "Enfermería Auxiliar",
+      "codigo": "ENF",
+      "nivel": "Técnico",
+      "duracion": 18,
+      "estado": true
+    },
+    {
+      "id": "33",
+      "nombre": "Analítica de Datos con Python",
+      "codigo": "ADP",
+      "nivel": "Curso Corto",
+      "duracion": 3,
+      "estado": true
+    },
+    {
+      "id": "34",
+      "nombre": "Arquitectura Cloud AWS",
+      "codigo": "ACA",
+      "nivel": "Curso Corto",
+      "duracion": 4,
+      "estado": false
+    },
+    {
+      "id": "35",
+      "nombre": "Desarrollo Full Stack JavaScript",
+      "codigo": "DFS",
+      "nivel": "Curso Corto",
+      "duracion": 4,
+      "estado": true
     }
   ],
   "aprendices": [
     {
       "id": "1",
-      "documento": "1001234567234",
-      "nombres": "Juan Camilo",
+      "documento": "1001234567",
+      "nombres": "Juan David",
       "apellidos": "Pérez López",
-      "correo": "juanshito.perez@example.com",
-      "telefono": "3001234567",
-      "fechaNacimiento": "2003-05-15",
+      "correo": "juan.perez1@sena.edu.co",
+      "telefono": "3101000000",
+      "fechaNacimiento": "1997-01-01",
       "ciudad": "Neiva",
       "estado": "Activo"
     },
     {
       "id": "2",
-      "documento": "1002345678",
+      "documento": "1001345678",
       "nombres": "María Fernanda",
       "apellidos": "Gómez Ruiz",
-      "correo": "maria.gomez@example.com",
-      "telefono": "3109876543",
-      "fechaNacimiento": "2002-08-20",
+      "correo": "maria.gomez2@sena.edu.co",
+      "telefono": "3111023456",
+      "fechaNacimiento": "1998-02-02",
       "ciudad": "Pitalito",
       "estado": "Activo"
     },
     {
       "id": "3",
-      "documento": "1234567890",
+      "documento": "1001456789",
       "nombres": "Andrés Felipe",
       "apellidos": "Rodríguez Díaz",
-      "correo": "andres.rodriguez@gmail.com",
-      "telefono": "23456756",
-      "fechaNacimiento": "2004-01-10",
-      "ciudad": "123456789",
+      "correo": "andres.rodriguez3@sena.edu.co",
+      "telefono": "3121046912",
+      "fechaNacimiento": "1999-03-03",
+      "ciudad": "Garzón",
+      "estado": "Activo"
+    },
+    {
+      "id": "4",
+      "documento": "1001567900",
+      "nombres": "Laura Valentina",
+      "apellidos": "Martínez Rojas",
+      "correo": "laura.martinez4@sena.edu.co",
+      "telefono": "3131070368",
+      "fechaNacimiento": "2000-04-04",
+      "ciudad": "La Plata",
+      "estado": "Activo"
+    },
+    {
+      "id": "5",
+      "documento": "1001679011",
+      "nombres": "Santiago",
+      "apellidos": "Hernández Silva",
+      "correo": "santiago.hernandez5@sena.edu.co",
+      "telefono": "3141093824",
+      "fechaNacimiento": "2001-05-05",
+      "ciudad": "Bogotá",
+      "estado": "Activo"
+    },
+    {
+      "id": "6",
+      "documento": "1001790122",
+      "nombres": "Camila Andrea",
+      "apellidos": "Castro Morales",
+      "correo": "camila.castro6@sena.edu.co",
+      "telefono": "3151117280",
+      "fechaNacimiento": "2002-06-06",
+      "ciudad": "Medellín",
+      "estado": "Activo"
+    },
+    {
+      "id": "7",
+      "documento": "1001901233",
+      "nombres": "Sebastián",
+      "apellidos": "Vargas Mendoza",
+      "correo": "sebastian.vargas7@sena.edu.co",
+      "telefono": "3161140736",
+      "fechaNacimiento": "2003-07-07",
+      "ciudad": "Cali",
+      "estado": "Activo"
+    },
+    {
+      "id": "8",
+      "documento": "1002012344",
+      "nombres": "Paula Andrea",
+      "apellidos": "Ramírez Torres",
+      "correo": "paula.ramirez8@sena.edu.co",
+      "telefono": "3171164192",
+      "fechaNacimiento": "2004-08-08",
+      "ciudad": "Ibagué",
       "estado": "Inactivo"
+    },
+    {
+      "id": "9",
+      "documento": "1002123455",
+      "nombres": "Nicolás",
+      "apellidos": "Ortiz Romero",
+      "correo": "nicolas.ortiz9@sena.edu.co",
+      "telefono": "3181187648",
+      "fechaNacimiento": "2005-09-09",
+      "ciudad": "Bucaramanga",
+      "estado": "Activo"
+    },
+    {
+      "id": "10",
+      "documento": "1002234566",
+      "nombres": "Daniela",
+      "apellidos": "Jiménez Vargas",
+      "correo": "daniela.jimenez10@sena.edu.co",
+      "telefono": "3191211104",
+      "fechaNacimiento": "1997-10-10",
+      "ciudad": "Barranquilla",
+      "estado": "Activo"
+    },
+    {
+      "id": "11",
+      "documento": "1002345677",
+      "nombres": "Mateo",
+      "apellidos": "Moreno Navarro",
+      "correo": "mateo.moreno11@sena.edu.co",
+      "telefono": "3201234560",
+      "fechaNacimiento": "1998-11-11",
+      "ciudad": "Pereira",
+      "estado": "Activo"
+    },
+    {
+      "id": "12",
+      "documento": "1002456788",
+      "nombres": "Sofía",
+      "apellidos": "Sánchez Cruz",
+      "correo": "sofia.sanchez12@sena.edu.co",
+      "telefono": "3211258016",
+      "fechaNacimiento": "1999-12-12",
+      "ciudad": "Manizales",
+      "estado": "Activo"
+    },
+    {
+      "id": "13",
+      "documento": "1002567899",
+      "nombres": "Diego Alejandro",
+      "apellidos": "Gutiérrez León",
+      "correo": "diego.gutierrez13@sena.edu.co",
+      "telefono": "3221281472",
+      "fechaNacimiento": "2000-01-13",
+      "ciudad": "Cartagena",
+      "estado": "Activo"
+    },
+    {
+      "id": "14",
+      "documento": "1002679010",
+      "nombres": "Valeria",
+      "apellidos": "Muñoz Arias",
+      "correo": "valeria.munoz14@sena.edu.co",
+      "telefono": "3231304928",
+      "fechaNacimiento": "2001-02-14",
+      "ciudad": "Santa Marta",
+      "estado": "Activo"
+    },
+    {
+      "id": "15",
+      "documento": "1002790121",
+      "nombres": "Cristian Camilo",
+      "apellidos": "Reyes Herrera",
+      "correo": "cristian.reyes15@sena.edu.co",
+      "telefono": "3241328384",
+      "fechaNacimiento": "2002-03-15",
+      "ciudad": "Villavicencio",
+      "estado": "Activo"
+    },
+    {
+      "id": "16",
+      "documento": "1002901232",
+      "nombres": "Juliana",
+      "apellidos": "Salazar Peña",
+      "correo": "juliana.salazar16@sena.edu.co",
+      "telefono": "3101351840",
+      "fechaNacimiento": "2003-04-16",
+      "ciudad": "Neiva",
+      "estado": "Inactivo"
+    },
+    {
+      "id": "17",
+      "documento": "1003012343",
+      "nombres": "Samuel",
+      "apellidos": "Pardo Castillo",
+      "correo": "samuel.pardo17@sena.edu.co",
+      "telefono": "3111375296",
+      "fechaNacimiento": "2004-05-17",
+      "ciudad": "Pitalito",
+      "estado": "Activo"
+    },
+    {
+      "id": "18",
+      "documento": "1003123454",
+      "nombres": "Mariana",
+      "apellidos": "Cárdenas Vega",
+      "correo": "mariana.cardenas18@sena.edu.co",
+      "telefono": "3121398752",
+      "fechaNacimiento": "2005-06-18",
+      "ciudad": "Garzón",
+      "estado": "Activo"
+    },
+    {
+      "id": "19",
+      "documento": "1003234565",
+      "nombres": "Esteban",
+      "apellidos": "Quintero Mejía",
+      "correo": "esteban.quintero19@sena.edu.co",
+      "telefono": "3131422208",
+      "fechaNacimiento": "1997-07-19",
+      "ciudad": "La Plata",
+      "estado": "Activo"
+    },
+    {
+      "id": "20",
+      "documento": "1003345676",
+      "nombres": "Isabella",
+      "apellidos": "Ríos Delgado",
+      "correo": "isabella.rios20@sena.edu.co",
+      "telefono": "3141445664",
+      "fechaNacimiento": "1998-08-20",
+      "ciudad": "Bogotá",
+      "estado": "Activo"
+    },
+    {
+      "id": "21",
+      "documento": "1003456787",
+      "nombres": "Kevin Andrés",
+      "apellidos": "Buitrago Gil",
+      "correo": "kevin.buitrago21@sena.edu.co",
+      "telefono": "3151469120",
+      "fechaNacimiento": "1999-09-21",
+      "ciudad": "Medellín",
+      "estado": "Activo"
+    },
+    {
+      "id": "22",
+      "documento": "1003567898",
+      "nombres": "Natalia",
+      "apellidos": "Acosta Parra",
+      "correo": "natalia.acosta22@sena.edu.co",
+      "telefono": "3161492576",
+      "fechaNacimiento": "2000-10-22",
+      "ciudad": "Cali",
+      "estado": "Activo"
+    },
+    {
+      "id": "23",
+      "documento": "1003679009",
+      "nombres": "Brayan Stiven",
+      "apellidos": "Molina Suárez",
+      "correo": "brayan.molina23@sena.edu.co",
+      "telefono": "3171516032",
+      "fechaNacimiento": "2001-11-23",
+      "ciudad": "Ibagué",
+      "estado": "Activo"
+    },
+    {
+      "id": "24",
+      "documento": "1003790120",
+      "nombres": "Gabriela",
+      "apellidos": "Benítez Cano",
+      "correo": "gabriela.benitez24@sena.edu.co",
+      "telefono": "3181539488",
+      "fechaNacimiento": "2002-12-24",
+      "ciudad": "Bucaramanga",
+      "estado": "Inactivo"
+    },
+    {
+      "id": "25",
+      "documento": "1003901231",
+      "nombres": "Óscar Iván",
+      "apellidos": "Lozano Cortés",
+      "correo": "oscar.lozano25@sena.edu.co",
+      "telefono": "3191562944",
+      "fechaNacimiento": "2003-01-25",
+      "ciudad": "Barranquilla",
+      "estado": "Activo"
+    },
+    {
+      "id": "26",
+      "documento": "1004012342",
+      "nombres": "Tatiana",
+      "apellidos": "Pineda Ospina",
+      "correo": "tatiana.pineda26@sena.edu.co",
+      "telefono": "3201586400",
+      "fechaNacimiento": "2004-02-26",
+      "ciudad": "Pereira",
+      "estado": "Activo"
+    },
+    {
+      "id": "27",
+      "documento": "1004123453",
+      "nombres": "Fabián",
+      "apellidos": "Escobar Nieto",
+      "correo": "fabian.escobar27@sena.edu.co",
+      "telefono": "3211609856",
+      "fechaNacimiento": "2005-03-27",
+      "ciudad": "Manizales",
+      "estado": "Activo"
+    },
+    {
+      "id": "28",
+      "documento": "1004234564",
+      "nombres": "Angie Paola",
+      "apellidos": "Cardona Patiño",
+      "correo": "angie.cardona28@sena.edu.co",
+      "telefono": "3221633312",
+      "fechaNacimiento": "1997-04-01",
+      "ciudad": "Cartagena",
+      "estado": "Activo"
+    },
+    {
+      "id": "29",
+      "documento": "1004345675",
+      "nombres": "Miguel Ángel",
+      "apellidos": "Trujillo Perdomo",
+      "correo": "miguel.trujillo29@sena.edu.co",
+      "telefono": "3231656768",
+      "fechaNacimiento": "1998-05-02",
+      "ciudad": "Santa Marta",
+      "estado": "Activo"
+    },
+    {
+      "id": "30",
+      "documento": "1004456786",
+      "nombres": "Karol Daniela",
+      "apellidos": "Fajardo Guzmán",
+      "correo": "karol.fajardo30@sena.edu.co",
+      "telefono": "3241680224",
+      "fechaNacimiento": "1999-06-03",
+      "ciudad": "Villavicencio",
+      "estado": "Activo"
+    },
+    {
+      "id": "31",
+      "documento": "1004567897",
+      "nombres": "Jhonatan",
+      "apellidos": "Montoya Franco",
+      "correo": "jhonatan.montoya31@sena.edu.co",
+      "telefono": "3101703680",
+      "fechaNacimiento": "2000-07-04",
+      "ciudad": "Neiva",
+      "estado": "Activo"
+    },
+    {
+      "id": "32",
+      "documento": "1004679008",
+      "nombres": "Luisa Fernanda",
+      "apellidos": "Orozco Bernal",
+      "correo": "luisa.orozco32@sena.edu.co",
+      "telefono": "3111727136",
+      "fechaNacimiento": "2001-08-05",
+      "ciudad": "Pitalito",
+      "estado": "Inactivo"
+    },
+    {
+      "id": "33",
+      "documento": "1004790119",
+      "nombres": "David Alejandro",
+      "apellidos": "Velásquez Lara",
+      "correo": "david.velasquez33@sena.edu.co",
+      "telefono": "3121750592",
+      "fechaNacimiento": "2002-09-06",
+      "ciudad": "Garzón",
+      "estado": "Activo"
+    },
+    {
+      "id": "34",
+      "documento": "1004901230",
+      "nombres": "Manuela",
+      "apellidos": "Zambrano Soto",
+      "correo": "manuela.zambrano34@sena.edu.co",
+      "telefono": "3131774048",
+      "fechaNacimiento": "2003-10-07",
+      "ciudad": "La Plata",
+      "estado": "Activo"
+    },
+    {
+      "id": "35",
+      "documento": "1005012341",
+      "nombres": "Sergio Andrés",
+      "apellidos": "Correa Medina",
+      "correo": "sergio.correa35@sena.edu.co",
+      "telefono": "3141797504",
+      "fechaNacimiento": "2004-11-08",
+      "ciudad": "Bogotá",
+      "estado": "Activo"
     }
   ],
   "instructores": [
     {
       "id": "1",
-      "documento": "12345678999",
+      "documento": "79100200",
       "nombres": "Carlos",
       "apellidos": "Ramírez",
-      "correo": "carlos.ramirez@example.com",
+      "correo": "carlos.ramirez@misena.edu.co",
       "especialidad": "Desarrollo de Software",
+      "estado": true
+    },
+    {
+      "id": "2",
+      "documento": "79112545",
+      "nombres": "Ana María",
+      "apellidos": "Villalobos",
+      "correo": "ana.villalobos@misena.edu.co",
+      "especialidad": "Bases de Datos",
+      "estado": true
+    },
+    {
+      "id": "3",
+      "documento": "79124890",
+      "nombres": "Jorge Luis",
+      "apellidos": "Mendoza",
+      "correo": "jorge.mendoza@misena.edu.co",
+      "especialidad": "Desarrollo Web Frontend",
+      "estado": true
+    },
+    {
+      "id": "4",
+      "documento": "79137235",
+      "nombres": "Claudia Patricia",
+      "apellidos": "Caicedo",
+      "correo": "claudia.caicedo@misena.edu.co",
+      "especialidad": "Arquitectura Backend",
+      "estado": true
+    },
+    {
+      "id": "5",
+      "documento": "79149580",
+      "nombres": "Ricardo",
+      "apellidos": "Quintero",
+      "correo": "ricardo.quintero@misena.edu.co",
+      "especialidad": "Ciberseguridad",
+      "estado": true
+    },
+    {
+      "id": "6",
+      "documento": "79161925",
+      "nombres": "Mónica Liliana",
+      "apellidos": "Arias",
+      "correo": "monica.arias@misena.edu.co",
+      "especialidad": "Redes y Telecomunicaciones",
+      "estado": true
+    },
+    {
+      "id": "7",
+      "documento": "79174270",
+      "nombres": "Fernando",
+      "apellidos": "Giraldo",
+      "correo": "fernando.giraldo@misena.edu.co",
+      "especialidad": "Analítica de Datos",
+      "estado": true
+    },
+    {
+      "id": "8",
+      "documento": "79186615",
+      "nombres": "Beatriz Elena",
+      "apellidos": "Palacios",
+      "correo": "beatriz.palacios@misena.edu.co",
+      "especialidad": "Inteligencia Artificial",
+      "estado": true
+    },
+    {
+      "id": "9",
+      "documento": "79198960",
+      "nombres": "Gustavo Adolfo",
+      "apellidos": "Bermúdez",
+      "correo": "gustavo.bermudez@misena.edu.co",
+      "especialidad": "Diseño UX/UI",
+      "estado": true
+    },
+    {
+      "id": "10",
+      "documento": "79211305",
+      "nombres": "Sandra Milena",
+      "apellidos": "Tovar",
+      "correo": "sandra.tovar@misena.edu.co",
+      "especialidad": "Computación en la Nube",
+      "estado": false
+    },
+    {
+      "id": "11",
+      "documento": "79223650",
+      "nombres": "Héctor Fabio",
+      "apellidos": "Serrano",
+      "correo": "hector.serrano@misena.edu.co",
+      "especialidad": "Contabilidad y Finanzas",
+      "estado": true
+    },
+    {
+      "id": "12",
+      "documento": "79235995",
+      "nombres": "Diana Carolina",
+      "apellidos": "Chacón",
+      "correo": "diana.chacon@misena.edu.co",
+      "especialidad": "Gestión Empresarial",
+      "estado": true
+    },
+    {
+      "id": "13",
+      "documento": "79248340",
+      "nombres": "Álvaro José",
+      "apellidos": "Peñaloza",
+      "correo": "alvaro.penaloza@misena.edu.co",
+      "especialidad": "Logística y Cadena de Suministro",
+      "estado": true
+    },
+    {
+      "id": "14",
+      "documento": "79260685",
+      "nombres": "Liliana Marcela",
+      "apellidos": "Arango",
+      "correo": "liliana.arango@misena.edu.co",
+      "especialidad": "Talento Humano",
+      "estado": true
+    },
+    {
+      "id": "15",
+      "documento": "79273030",
+      "nombres": "Mauricio",
+      "apellidos": "Cifuentes",
+      "correo": "mauricio.cifuentes@misena.edu.co",
+      "especialidad": "Electrónica Industrial",
+      "estado": true
+    },
+    {
+      "id": "16",
+      "documento": "79285375",
+      "nombres": "Patricia",
+      "apellidos": "Rincón",
+      "correo": "patricia.rincon@misena.edu.co",
+      "especialidad": "Automatización y Control",
+      "estado": true
+    },
+    {
+      "id": "17",
+      "documento": "79297720",
+      "nombres": "Edgar Antonio",
+      "apellidos": "Becerra",
+      "correo": "edgar.becerra@misena.edu.co",
+      "especialidad": "Mecatrónica",
+      "estado": true
+    },
+    {
+      "id": "18",
+      "documento": "79310065",
+      "nombres": "Yolanda",
+      "apellidos": "Londoño",
+      "correo": "yolanda.londono@misena.edu.co",
+      "especialidad": "Marketing Digital",
+      "estado": true
+    },
+    {
+      "id": "19",
+      "documento": "79322410",
+      "nombres": "César Augusto",
+      "apellidos": "Cabrera",
+      "correo": "cesar.cabrera@misena.edu.co",
+      "especialidad": "Producción Multimedia",
+      "estado": true
+    },
+    {
+      "id": "20",
+      "documento": "79334755",
+      "nombres": "Martha Lucía",
+      "apellidos": "Duran",
+      "correo": "martha.duran@misena.edu.co",
+      "especialidad": "Seguridad y Salud en el Trabajo",
+      "estado": false
+    },
+    {
+      "id": "21",
+      "documento": "79347100",
+      "nombres": "Luis Eduardo",
+      "apellidos": "Cuéllar",
+      "correo": "luis.cuellar@misena.edu.co",
+      "especialidad": "Gestión Ambiental",
+      "estado": true
+    },
+    {
+      "id": "22",
+      "documento": "79359445",
+      "nombres": "Adriana",
+      "apellidos": "Moncada",
+      "correo": "adriana.moncada@misena.edu.co",
+      "especialidad": "Agroindustria",
+      "estado": true
+    },
+    {
+      "id": "23",
+      "documento": "79371790",
+      "nombres": "Hernán Darío",
+      "apellidos": "Valbuena",
+      "correo": "hernan.valbuena@misena.edu.co",
+      "especialidad": "Gastronomía",
+      "estado": true
+    },
+    {
+      "id": "24",
+      "documento": "79384135",
+      "nombres": "Gloria Inés",
+      "apellidos": "Forero",
+      "correo": "gloria.forero@misena.edu.co",
+      "especialidad": "Turismo Sostenible",
+      "estado": true
+    },
+    {
+      "id": "25",
+      "documento": "79396480",
+      "nombres": "Ramiro",
+      "apellidos": "Castañeda",
+      "correo": "ramiro.castaneda@misena.edu.co",
+      "especialidad": "Inglés Técnico",
+      "estado": true
+    },
+    {
+      "id": "26",
+      "documento": "79408825",
+      "nombres": "Esperanza",
+      "apellidos": "Prada",
+      "correo": "esperanza.prada@misena.edu.co",
+      "especialidad": "Emprendimiento",
+      "estado": true
+    },
+    {
+      "id": "27",
+      "documento": "79421170",
+      "nombres": "Javier Mauricio",
+      "apellidos": "Sarmiento",
+      "correo": "javier.sarmiento@misena.edu.co",
+      "especialidad": "Gestión de Proyectos Ágiles",
+      "estado": true
+    },
+    {
+      "id": "28",
+      "documento": "79433515",
+      "nombres": "Sonia",
+      "apellidos": "Márquez",
+      "correo": "sonia.marquez@misena.edu.co",
+      "especialidad": "Pruebas de Software QA",
+      "estado": true
+    },
+    {
+      "id": "29",
+      "documento": "79445860",
+      "nombres": "Germán",
+      "apellidos": "Galindo",
+      "correo": "german.galindo@misena.edu.co",
+      "especialidad": "DevOps y Contenedores",
+      "estado": true
+    },
+    {
+      "id": "30",
+      "documento": "79458205",
+      "nombres": "Nubia",
+      "apellidos": "Tamayo",
+      "correo": "nubia.tamayo@misena.edu.co",
+      "especialidad": "Desarrollo Móvil",
+      "estado": false
+    },
+    {
+      "id": "31",
+      "documento": "79470550",
+      "nombres": "Rodrigo",
+      "apellidos": "Barrera",
+      "correo": "rodrigo.barrera@misena.edu.co",
+      "especialidad": "Comercio Exterior",
+      "estado": true
+    },
+    {
+      "id": "32",
+      "documento": "79482895",
+      "nombres": "Marisol",
+      "apellidos": "Restrepo",
+      "correo": "marisol.restrepo@misena.edu.co",
+      "especialidad": "Administración Documental",
+      "estado": true
+    },
+    {
+      "id": "33",
+      "documento": "79495240",
+      "nombres": "Alexander",
+      "apellidos": "Calderón",
+      "correo": "alexander.calderon@misena.edu.co",
+      "especialidad": "Energías Renovables",
+      "estado": true
+    },
+    {
+      "id": "34",
+      "documento": "79507585",
+      "nombres": "Viviana",
+      "apellidos": "Naranjo",
+      "correo": "viviana.naranjo@misena.edu.co",
+      "especialidad": "Diseño Industrial",
+      "estado": true
+    },
+    {
+      "id": "35",
+      "documento": "79519930",
+      "nombres": "Pedro Pablo",
+      "apellidos": "Bolaños",
+      "correo": "pedro.bolanos@misena.edu.co",
+      "especialidad": "Animación Digital",
       "estado": true
     }
   ],
@@ -83,7 +989,7 @@
     {
       "id": "1",
       "nombre": "Fundamentos de Java",
-      "descripcion": "Introducción a la programación orientada a objetos",
+      "descripcion": "Introducción a la programación orientada a objetos con Java.",
       "horas": 60,
       "instructorId": 1,
       "estado": "Disponible"
@@ -91,18 +997,274 @@
     {
       "id": "2",
       "nombre": "Bases de Datos SQL",
-      "descripcion": "Diseño y consultas de bases de datos relacionales",
+      "descripcion": "Diseño, modelado y consultas de bases de datos relacionales.",
       "horas": 48,
       "instructorId": 2,
-      "estado": "Disponible"
+      "estado": "En curso"
     },
     {
       "id": "3",
       "nombre": "Desarrollo Web con React",
-      "descripcion": "Desarrollo de interfaces web modernas",
+      "descripcion": "Construcción de interfaces modernas con componentes y hooks.",
       "horas": 60,
+      "instructorId": 3,
+      "estado": "Disponible"
+    },
+    {
+      "id": "4",
+      "nombre": "APIs REST con Node.js",
+      "descripcion": "Creación de servicios backend escalables con Express y Node.",
+      "horas": 54,
+      "instructorId": 4,
+      "estado": "Disponible"
+    },
+    {
+      "id": "5",
+      "nombre": "Python para Análisis de Datos",
+      "descripcion": "Procesamiento y visualización de datos con Pandas y Matplotlib.",
+      "horas": 48,
+      "instructorId": 5,
+      "estado": "Finalizado"
+    },
+    {
+      "id": "6",
+      "nombre": "Seguridad en Aplicaciones Web",
+      "descripcion": "Prevención de vulnerabilidades OWASP y buenas prácticas.",
+      "horas": 40,
+      "instructorId": 6,
+      "estado": "En curso"
+    },
+    {
+      "id": "7",
+      "nombre": "Diseño de Interfaces UX/UI",
+      "descripcion": "Prototipado interactivo y pruebas de usabilidad con Figma.",
+      "horas": 40,
+      "instructorId": 7,
+      "estado": "Disponible"
+    },
+    {
+      "id": "8",
+      "nombre": "Git y Flujos Colaborativos",
+      "descripcion": "Control de versiones profesional con ramas y pull requests.",
+      "horas": 30,
+      "instructorId": 8,
+      "estado": "En curso"
+    },
+    {
+      "id": "9",
+      "nombre": "Administración de Linux",
+      "descripcion": "Gestión de servidores, permisos, servicios y automatización.",
+      "horas": 48,
+      "instructorId": 9,
+      "estado": "Disponible"
+    },
+    {
+      "id": "10",
+      "nombre": "Redes Cisco CCNA Básico",
+      "descripcion": "Configuración de routers, switches y direccionamiento IP.",
+      "horas": 60,
+      "instructorId": 10,
+      "estado": "Disponible"
+    },
+    {
+      "id": "11",
+      "nombre": "Docker y Contenedores",
+      "descripcion": "Empaquetado y despliegue de aplicaciones en contenedores.",
+      "horas": 40,
+      "instructorId": 11,
+      "estado": "Finalizado"
+    },
+    {
+      "id": "12",
+      "nombre": "Desarrollo Móvil con Flutter",
+      "descripcion": "Creación de aplicaciones multiplataforma para Android y iOS.",
+      "horas": 64,
+      "instructorId": 12,
+      "estado": "En curso"
+    },
+    {
+      "id": "13",
+      "nombre": "Testing y QA Automatizado",
+      "descripcion": "Pruebas unitarias, de integración y extremo a extremo.",
+      "horas": 40,
+      "instructorId": 13,
+      "estado": "Disponible"
+    },
+    {
+      "id": "14",
+      "nombre": "TypeScript Profesional",
+      "descripcion": "Tipado estático avanzado para proyectos JavaScript modernos.",
+      "horas": 40,
+      "instructorId": 14,
+      "estado": "En curso"
+    },
+    {
+      "id": "15",
+      "nombre": "MongoDB y Bases NoSQL",
+      "descripcion": "Modelado de documentos, agregaciones e indexación en NoSQL.",
+      "horas": 40,
+      "instructorId": 15,
+      "estado": "Disponible"
+    },
+    {
+      "id": "16",
+      "nombre": "Power BI y Dashboards",
+      "descripcion": "Construcción de tableros gerenciales e indicadores KPI.",
+      "horas": 40,
+      "instructorId": 16,
+      "estado": "Disponible"
+    },
+    {
+      "id": "17",
+      "nombre": "Excel Avanzado Financiero",
+      "descripcion": "Tablas dinámicas, macros y modelado financiero empresarial.",
+      "horas": 40,
+      "instructorId": 17,
+      "estado": "Finalizado"
+    },
+    {
+      "id": "18",
+      "nombre": "Contabilidad NIIF Básica",
+      "descripcion": "Aplicación de normas internacionales de información financiera.",
+      "horas": 48,
+      "instructorId": 18,
+      "estado": "En curso"
+    },
+    {
+      "id": "19",
+      "nombre": "Gestión de Proyectos Scrum",
+      "descripcion": "Planeación ágil, sprints, roles y métricas de entrega.",
+      "horas": 36,
+      "instructorId": 19,
+      "estado": "Disponible"
+    },
+    {
+      "id": "20",
+      "nombre": "Marketing en Redes Sociales",
+      "descripcion": "Estrategias de contenido, pauta digital y analítica web.",
+      "horas": 40,
+      "instructorId": 20,
+      "estado": "En curso"
+    },
+    {
+      "id": "21",
+      "nombre": "Electrónica Digital Básica",
+      "descripcion": "Compuertas lógicas, microcontroladores y circuitos integrados.",
+      "horas": 48,
+      "instructorId": 21,
+      "estado": "Disponible"
+    },
+    {
+      "id": "22",
+      "nombre": "Programación de PLC",
+      "descripcion": "Automatización de procesos industriales mediante lógica escalera.",
+      "horas": 60,
+      "instructorId": 22,
+      "estado": "Disponible"
+    },
+    {
+      "id": "23",
+      "nombre": "Arduino e Internet de las Cosas",
+      "descripcion": "Sensores, actuadores y conectividad IoT en proyectos reales.",
+      "horas": 48,
+      "instructorId": 23,
+      "estado": "Finalizado"
+    },
+    {
+      "id": "24",
+      "nombre": "Edición de Video Profesional",
+      "descripcion": "Montaje, corrección de color y postproducción audiovisual.",
+      "horas": 40,
+      "instructorId": 24,
+      "estado": "En curso"
+    },
+    {
+      "id": "25",
+      "nombre": "Modelado 3D con Blender",
+      "descripcion": "Diseño de personajes, iluminación y renderizado tridimensional.",
+      "horas": 50,
+      "instructorId": 25,
+      "estado": "Disponible"
+    },
+    {
+      "id": "26",
+      "nombre": "Normatividad SST Vigente",
+      "descripcion": "Identificación de peligros y matriz de riesgos laborales.",
+      "horas": 40,
+      "instructorId": 26,
+      "estado": "En curso"
+    },
+    {
+      "id": "27",
+      "nombre": "Gestión de Residuos Sólidos",
+      "descripcion": "Planes de manejo ambiental y aprovechamiento sostenible.",
+      "horas": 36,
+      "instructorId": 27,
+      "estado": "Disponible"
+    },
+    {
+      "id": "28",
+      "nombre": "Buenas Prácticas de Manufactura",
+      "descripcion": "Higiene, inocuidad y trazabilidad en plantas de alimentos.",
+      "horas": 40,
+      "instructorId": 28,
+      "estado": "Disponible"
+    },
+    {
+      "id": "29",
+      "nombre": "Logística de Almacenes",
+      "descripcion": "Control de inventarios, picking y distribución eficiente.",
+      "horas": 44,
+      "instructorId": 29,
+      "estado": "Finalizado"
+    },
+    {
+      "id": "30",
+      "nombre": "Atención y Servicio al Cliente",
+      "descripcion": "Comunicación asertiva y manejo de PQRS empresariales.",
+      "horas": 30,
+      "instructorId": 30,
+      "estado": "En curso"
+    },
+    {
+      "id": "31",
+      "nombre": "Inglés Técnico para Software",
+      "descripcion": "Vocabulario de documentación, entrevistas y soporte técnico.",
+      "horas": 48,
       "instructorId": 1,
       "estado": "Disponible"
+    },
+    {
+      "id": "32",
+      "nombre": "Emprendimiento y Modelo Canvas",
+      "descripcion": "Validación de ideas de negocio y propuesta de valor.",
+      "horas": 36,
+      "instructorId": 2,
+      "estado": "En curso"
+    },
+    {
+      "id": "33",
+      "nombre": "Comercio Electrónico y Pagos",
+      "descripcion": "Implementación de tiendas online y pasarelas de pago.",
+      "horas": 40,
+      "instructorId": 3,
+      "estado": "Disponible"
+    },
+    {
+      "id": "34",
+      "nombre": "Energía Solar Fotovoltaica",
+      "descripcion": "Dimensionamiento e instalación básica de paneles solares.",
+      "horas": 50,
+      "instructorId": 4,
+      "estado": "Disponible"
+    },
+    {
+      "id": "35",
+      "nombre": "Arquitectura de Microservicios",
+      "descripcion": "Patrones de diseño distribuido, mensajería y observabilidad.",
+      "horas": 60,
+      "instructorId": 5,
+      "estado": "Finalizado"
     }
   ],
   "matriculas": [
@@ -110,28 +1272,245 @@
       "id": "1",
       "aprendizId": 1,
       "cursoId": 1,
-      "fechaMatricula": "2026-11-01",
+      "fechaMatricula": "2026-01-01",
       "estado": "Matriculado"
     },
     {
       "id": "2",
-      "aprendizId": 1,
+      "aprendizId": 2,
       "cursoId": 2,
-      "fechaMatricula": "2026-11-02",
+      "fechaMatricula": "2026-02-02",
       "estado": "Matriculado"
     },
     {
       "id": "3",
-      "aprendizId": 2,
-      "cursoId": 1,
-      "fechaMatricula": "2026-11-03",
-      "estado": "Matriculado"
+      "aprendizId": 3,
+      "cursoId": 3,
+      "fechaMatricula": "2026-03-03",
+      "estado": "Completado"
     },
     {
       "id": "4",
+      "aprendizId": 4,
+      "cursoId": 4,
+      "fechaMatricula": "2026-04-04",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "5",
+      "aprendizId": 5,
+      "cursoId": 5,
+      "fechaMatricula": "2026-05-05",
+      "estado": "Retirado"
+    },
+    {
+      "id": "6",
+      "aprendizId": 6,
+      "cursoId": 6,
+      "fechaMatricula": "2026-06-06",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "7",
+      "aprendizId": 7,
+      "cursoId": 7,
+      "fechaMatricula": "2026-07-07",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "8",
+      "aprendizId": 8,
+      "cursoId": 8,
+      "fechaMatricula": "2026-08-08",
+      "estado": "Completado"
+    },
+    {
+      "id": "9",
+      "aprendizId": 9,
+      "cursoId": 9,
+      "fechaMatricula": "2026-09-09",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "10",
+      "aprendizId": 10,
+      "cursoId": 10,
+      "fechaMatricula": "2026-10-10",
+      "estado": "Retirado"
+    },
+    {
+      "id": "11",
+      "aprendizId": 11,
+      "cursoId": 11,
+      "fechaMatricula": "2026-11-11",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "12",
+      "aprendizId": 12,
+      "cursoId": 12,
+      "fechaMatricula": "2026-01-12",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "13",
+      "aprendizId": 13,
+      "cursoId": 13,
+      "fechaMatricula": "2026-02-13",
+      "estado": "Completado"
+    },
+    {
+      "id": "14",
+      "aprendizId": 14,
+      "cursoId": 14,
+      "fechaMatricula": "2026-03-14",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "15",
+      "aprendizId": 15,
+      "cursoId": 15,
+      "fechaMatricula": "2026-04-15",
+      "estado": "Retirado"
+    },
+    {
+      "id": "16",
+      "aprendizId": 16,
+      "cursoId": 16,
+      "fechaMatricula": "2026-05-16",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "17",
+      "aprendizId": 17,
+      "cursoId": 17,
+      "fechaMatricula": "2026-06-17",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "18",
+      "aprendizId": 18,
+      "cursoId": 18,
+      "fechaMatricula": "2026-07-18",
+      "estado": "Completado"
+    },
+    {
+      "id": "19",
+      "aprendizId": 19,
+      "cursoId": 19,
+      "fechaMatricula": "2026-08-19",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "20",
+      "aprendizId": 20,
+      "cursoId": 20,
+      "fechaMatricula": "2026-09-20",
+      "estado": "Retirado"
+    },
+    {
+      "id": "21",
+      "aprendizId": 21,
+      "cursoId": 21,
+      "fechaMatricula": "2026-10-21",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "22",
+      "aprendizId": 22,
+      "cursoId": 22,
+      "fechaMatricula": "2026-11-22",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "23",
+      "aprendizId": 23,
+      "cursoId": 23,
+      "fechaMatricula": "2026-01-23",
+      "estado": "Completado"
+    },
+    {
+      "id": "24",
+      "aprendizId": 24,
+      "cursoId": 24,
+      "fechaMatricula": "2026-02-24",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "25",
+      "aprendizId": 25,
+      "cursoId": 25,
+      "fechaMatricula": "2026-03-25",
+      "estado": "Retirado"
+    },
+    {
+      "id": "26",
+      "aprendizId": 26,
+      "cursoId": 26,
+      "fechaMatricula": "2026-04-26",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "27",
+      "aprendizId": 27,
+      "cursoId": 27,
+      "fechaMatricula": "2026-05-01",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "28",
+      "aprendizId": 28,
+      "cursoId": 28,
+      "fechaMatricula": "2026-06-02",
+      "estado": "Completado"
+    },
+    {
+      "id": "29",
+      "aprendizId": 29,
+      "cursoId": 29,
+      "fechaMatricula": "2026-07-03",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "30",
+      "aprendizId": 30,
+      "cursoId": 30,
+      "fechaMatricula": "2026-08-04",
+      "estado": "Retirado"
+    },
+    {
+      "id": "31",
+      "aprendizId": 1,
+      "cursoId": 1,
+      "fechaMatricula": "2026-09-05",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "32",
+      "aprendizId": 2,
+      "cursoId": 2,
+      "fechaMatricula": "2026-10-06",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "33",
       "aprendizId": 3,
       "cursoId": 3,
-      "fechaMatricula": "2026-11-04",
+      "fechaMatricula": "2026-11-07",
+      "estado": "Completado"
+    },
+    {
+      "id": "34",
+      "aprendizId": 4,
+      "cursoId": 4,
+      "fechaMatricula": "2026-01-08",
+      "estado": "Matriculado"
+    },
+    {
+      "id": "35",
+      "aprendizId": 5,
+      "cursoId": 5,
+      "fechaMatricula": "2026-02-09",
       "estado": "Retirado"
     }
   ],
@@ -139,1669 +1518,357 @@
     {
       "id": "1",
       "matriculaId": 1,
-      "nota": 4.5,
-      "observacion": "Excelente desempeño",
-      "fecha": "2026-11-15"
+      "nota": 4.8,
+      "observacion": "Excelente desempeño en las prácticas de laboratorio.",
+      "fecha": "2026-01-02"
     },
     {
       "id": "2",
       "matriculaId": 2,
-      "nota": 3.8,
-      "observacion": "Buen desempeño",
-      "fecha": "2026-11-16"
+      "nota": 4.5,
+      "observacion": "Cumple oportunamente con todas las evidencias de aprendizaje.",
+      "fecha": "2026-02-03"
     },
     {
       "id": "3",
       "matriculaId": 3,
+      "nota": 4.2,
+      "observacion": "Buen dominio conceptual, puede fortalecer la documentación.",
+      "fecha": "2026-03-04"
+    },
+    {
+      "id": "4",
+      "matriculaId": 4,
+      "nota": 3.9,
+      "observacion": "Destacada participación y trabajo colaborativo en equipo.",
+      "fecha": "2026-04-05"
+    },
+    {
+      "id": "5",
+      "matriculaId": 5,
+      "nota": 3.5,
+      "observacion": "Requiere refuerzo en los ejercicios prácticos finales.",
+      "fecha": "2026-05-06"
+    },
+    {
+      "id": "6",
+      "matriculaId": 6,
+      "nota": 4.6,
+      "observacion": "Entrega sobresaliente del proyecto integrador.",
+      "fecha": "2026-06-07"
+    },
+    {
+      "id": "7",
+      "matriculaId": 7,
+      "nota": 2.8,
+      "observacion": "Aplica correctamente las buenas prácticas vistas en clase.",
+      "fecha": "2026-07-08"
+    },
+    {
+      "id": "8",
+      "matriculaId": 8,
+      "nota": 4.1,
+      "observacion": "Demuestra autonomía y capacidad de resolución de problemas.",
+      "fecha": "2026-08-09"
+    },
+    {
+      "id": "9",
+      "matriculaId": 9,
+      "nota": 4.9,
+      "observacion": "Excelente desempeño en las prácticas de laboratorio.",
+      "fecha": "2026-09-10"
+    },
+    {
+      "id": "10",
+      "matriculaId": 10,
+      "nota": 3.7,
+      "observacion": "Cumple oportunamente con todas las evidencias de aprendizaje.",
+      "fecha": "2026-10-11"
+    },
+    {
+      "id": "11",
+      "matriculaId": 11,
+      "nota": 3.2,
+      "observacion": "Buen dominio conceptual, puede fortalecer la documentación.",
+      "fecha": "2026-11-12"
+    },
+    {
+      "id": "12",
+      "matriculaId": 12,
+      "nota": 4.4,
+      "observacion": "Destacada participación y trabajo colaborativo en equipo.",
+      "fecha": "2026-01-13"
+    },
+    {
+      "id": "13",
+      "matriculaId": 13,
       "nota": 2.5,
-      "observacion": "Requiere refuerzo",
-      "fecha": "2026-11-17"
+      "observacion": "Requiere refuerzo en los ejercicios prácticos finales.",
+      "fecha": "2026-02-14"
+    },
+    {
+      "id": "14",
+      "matriculaId": 14,
+      "nota": 4.7,
+      "observacion": "Entrega sobresaliente del proyecto integrador.",
+      "fecha": "2026-03-15"
+    },
+    {
+      "id": "15",
+      "matriculaId": 15,
+      "nota": 4,
+      "observacion": "Aplica correctamente las buenas prácticas vistas en clase.",
+      "fecha": "2026-04-16"
+    },
+    {
+      "id": "16",
+      "matriculaId": 16,
+      "nota": 4.8,
+      "observacion": "Demuestra autonomía y capacidad de resolución de problemas.",
+      "fecha": "2026-05-17"
+    },
+    {
+      "id": "17",
+      "matriculaId": 17,
+      "nota": 4.5,
+      "observacion": "Excelente desempeño en las prácticas de laboratorio.",
+      "fecha": "2026-06-18"
+    },
+    {
+      "id": "18",
+      "matriculaId": 18,
+      "nota": 4.2,
+      "observacion": "Cumple oportunamente con todas las evidencias de aprendizaje.",
+      "fecha": "2026-07-19"
+    },
+    {
+      "id": "19",
+      "matriculaId": 19,
+      "nota": 3.9,
+      "observacion": "Buen dominio conceptual, puede fortalecer la documentación.",
+      "fecha": "2026-08-20"
+    },
+    {
+      "id": "20",
+      "matriculaId": 20,
+      "nota": 3.5,
+      "observacion": "Destacada participación y trabajo colaborativo en equipo.",
+      "fecha": "2026-09-21"
+    },
+    {
+      "id": "21",
+      "matriculaId": 21,
+      "nota": 4.6,
+      "observacion": "Requiere refuerzo en los ejercicios prácticos finales.",
+      "fecha": "2026-10-22"
+    },
+    {
+      "id": "22",
+      "matriculaId": 22,
+      "nota": 2.8,
+      "observacion": "Entrega sobresaliente del proyecto integrador.",
+      "fecha": "2026-11-23"
+    },
+    {
+      "id": "23",
+      "matriculaId": 23,
+      "nota": 4.1,
+      "observacion": "Aplica correctamente las buenas prácticas vistas en clase.",
+      "fecha": "2026-01-24"
+    },
+    {
+      "id": "24",
+      "matriculaId": 24,
+      "nota": 4.9,
+      "observacion": "Demuestra autonomía y capacidad de resolución de problemas.",
+      "fecha": "2026-02-25"
+    },
+    {
+      "id": "25",
+      "matriculaId": 25,
+      "nota": 3.7,
+      "observacion": "Excelente desempeño en las prácticas de laboratorio.",
+      "fecha": "2026-03-26"
+    },
+    {
+      "id": "26",
+      "matriculaId": 26,
+      "nota": 3.2,
+      "observacion": "Cumple oportunamente con todas las evidencias de aprendizaje.",
+      "fecha": "2026-04-02"
+    },
+    {
+      "id": "27",
+      "matriculaId": 27,
+      "nota": 4.4,
+      "observacion": "Buen dominio conceptual, puede fortalecer la documentación.",
+      "fecha": "2026-05-03"
+    },
+    {
+      "id": "28",
+      "matriculaId": 28,
+      "nota": 2.5,
+      "observacion": "Destacada participación y trabajo colaborativo en equipo.",
+      "fecha": "2026-06-04"
+    },
+    {
+      "id": "29",
+      "matriculaId": 29,
+      "nota": 4.7,
+      "observacion": "Requiere refuerzo en los ejercicios prácticos finales.",
+      "fecha": "2026-07-05"
+    },
+    {
+      "id": "30",
+      "matriculaId": 30,
+      "nota": 4,
+      "observacion": "Entrega sobresaliente del proyecto integrador.",
+      "fecha": "2026-08-06"
+    },
+    {
+      "id": "31",
+      "matriculaId": 1,
+      "nota": 4.8,
+      "observacion": "Aplica correctamente las buenas prácticas vistas en clase.",
+      "fecha": "2026-09-07"
+    },
+    {
+      "id": "32",
+      "matriculaId": 2,
+      "nota": 4.5,
+      "observacion": "Demuestra autonomía y capacidad de resolución de problemas.",
+      "fecha": "2026-10-08"
+    },
+    {
+      "id": "33",
+      "matriculaId": 3,
+      "nota": 4.2,
+      "observacion": "Excelente desempeño en las prácticas de laboratorio.",
+      "fecha": "2026-11-09"
+    },
+    {
+      "id": "34",
+      "matriculaId": 4,
+      "nota": 3.9,
+      "observacion": "Cumple oportunamente con todas las evidencias de aprendizaje.",
+      "fecha": "2026-01-10"
+    },
+    {
+      "id": "35",
+      "matriculaId": 5,
+      "nota": 3.5,
+      "observacion": "Buen dominio conceptual, puede fortalecer la documentación.",
+      "fecha": "2026-02-11"
     }
   ],
   "logs": [
     {
-      "logKey": "1796241473182-25zva",
-      "timestamp": "2026-12-02T19:57:53.182Z",
-      "fechaHora": "02/12/2026, 14:57:53",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "Emm3gze_X2U"
-    },
-    {
-      "logKey": "1796241476584-7b5ph",
-      "timestamp": "2026-12-02T19:57:56.584Z",
-      "fechaHora": "02/12/2026, 14:57:56",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "Nukn_1VdnA4"
-    },
-    {
-      "logKey": "1796241480702-3vb5s",
-      "timestamp": "2026-12-02T19:58:00.702Z",
-      "fechaHora": "02/12/2026, 14:58:00",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/aprendices/deiner",
-      "mensaje": "No se encontraron aprendices para \"deiner\" (404 Not Found).",
-      "id": "Go86gHk0GQ4"
-    },
-    {
-      "logKey": "1796241495385-1c9p1",
-      "timestamp": "2026-12-02T19:58:15.385Z",
-      "fechaHora": "02/12/2026, 14:58:15",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "Eh3_Up3tpgs"
-    },
-    {
-      "logKey": "1796241513031-uxuir",
-      "timestamp": "2026-12-02T19:58:33.031Z",
-      "fechaHora": "02/12/2026, 14:58:33",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas/A2raMW5ayuM",
-      "mensaje": "Registro de programa #A2raMW5ayuM cargado para edición.",
-      "id": "UMeRDF5of5g"
-    },
-    {
-      "logKey": "1796241513037-a7j0y",
-      "timestamp": "2026-12-02T19:58:33.037Z",
-      "fechaHora": "02/12/2026, 14:58:33",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas/A2raMW5ayuM",
-      "mensaje": "Registro de programa #A2raMW5ayuM cargado para edición.",
-      "id": "LJYokmxO7fQ"
-    },
-    {
-      "logKey": "1796241530864-0sfsa",
-      "timestamp": "2026-12-02T19:58:50.864Z",
-      "fechaHora": "02/12/2026, 14:58:50",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas/0m3jfaNcCnk",
-      "mensaje": "Registro de programa #0m3jfaNcCnk cargado para edición.",
-      "id": "v9eRnN8F19k"
-    },
-    {
-      "logKey": "1796241540108-n725s",
-      "timestamp": "2026-12-02T19:59:00.108Z",
-      "fechaHora": "02/12/2026, 14:59:00",
+      "logKey": "1796841538960-znj59",
+      "timestamp": "2026-12-09T18:38:58.960Z",
+      "fechaHora": "09/12/2026, 13:38:58",
       "modulo": "dashboard",
       "metodo": "GET",
       "status": 200,
       "statusText": "200 OK",
       "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (19 registros en 6 módulos).",
-      "id": "f4m6zn5d7eY"
+      "mensaje": "Consulta general completada (210 registros en 6 módulos).",
+      "id": "iBC0mJR9Bb4"
     },
     {
-      "logKey": "1796241877245-w4aii",
-      "timestamp": "2026-12-02T20:04:37.245Z",
-      "fechaHora": "02/12/2026, 15:04:37",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "7j3P-_eoi4w"
-    },
-    {
-      "logKey": "1796241881777-wfzl2",
-      "timestamp": "2026-12-02T20:04:41.777Z",
-      "fechaHora": "02/12/2026, 15:04:41",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/aprendices/Deiner",
-      "mensaje": "No se encontraron aprendices para \"Deiner\" (404 Not Found).",
-      "id": "U_0lNhDYhtg"
-    },
-    {
-      "logKey": "1796242391440-5vlqk",
-      "timestamp": "2026-12-02T20:13:11.440Z",
-      "fechaHora": "02/12/2026, 15:13:11",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (19 registros en 6 módulos).",
-      "id": "sUpUjpqMgnU"
-    },
-    {
-      "logKey": "1796242975628-ispcn",
-      "timestamp": "2026-12-02T20:22:55.628Z",
-      "fechaHora": "02/12/2026, 15:22:55",
+      "logKey": "1796841543191-c8ogi",
+      "timestamp": "2026-12-09T18:39:03.191Z",
+      "fechaHora": "09/12/2026, 13:39:03",
       "modulo": "programas",
       "metodo": "GET",
       "status": 200,
       "statusText": "200 OK",
       "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "x3WXXrxcrW4"
+      "mensaje": "Consulta de programas completada (35 registros).",
+      "id": "IexOVDsDdZ4"
     },
     {
-      "logKey": "1796242977793-8gw0d",
-      "timestamp": "2026-12-02T20:22:57.793Z",
-      "fechaHora": "02/12/2026, 15:22:57",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (19 registros en 6 módulos).",
-      "id": "s5lTAg5a5Jk"
-    },
-    {
-      "logKey": "1796242979789-rjhob",
-      "timestamp": "2026-12-02T20:22:59.789Z",
-      "fechaHora": "02/12/2026, 15:22:59",
+      "logKey": "1796841543951-wjwit",
+      "timestamp": "2026-12-09T18:39:03.951Z",
+      "fechaHora": "09/12/2026, 13:39:03",
       "modulo": "programas",
       "metodo": "GET",
       "status": 200,
       "statusText": "200 OK",
       "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "5yQVKmklCe0"
+      "mensaje": "Consulta de programas completada (35 registros).",
+      "id": "1yl4f1yo7Dw"
     },
     {
-      "logKey": "1796242980440-2ary8",
-      "timestamp": "2026-12-02T20:23:00.440Z",
-      "fechaHora": "02/12/2026, 15:23:00",
-      "modulo": "aprendices",
+      "logKey": "1796841555127-crymi",
+      "timestamp": "2026-12-09T18:39:15.127Z",
+      "fechaHora": "09/12/2026, 13:39:15",
+      "modulo": "dashboard",
       "metodo": "GET",
       "status": 200,
       "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "qCk1Y0L9Hqk"
+      "endpoint": "/6 módulos",
+      "mensaje": "Consulta general completada (210 registros en 6 módulos).",
+      "id": "9njNNkrYYT4"
     },
     {
-      "logKey": "1796242980973-lysk8",
-      "timestamp": "2026-12-02T20:23:00.973Z",
-      "fechaHora": "02/12/2026, 15:23:00",
+      "logKey": "1796841560029-1h2s6",
+      "timestamp": "2026-12-09T18:39:20.029Z",
+      "fechaHora": "09/12/2026, 13:39:20",
       "modulo": "instructores",
       "metodo": "GET",
       "status": 200,
       "statusText": "200 OK",
       "endpoint": "/instructores",
-      "mensaje": "Consulta de instructores completada (1 registro).",
-      "id": "O45HLgv7yIM"
+      "mensaje": "Consulta de instructores completada (35 registros).",
+      "id": "wrViT9k_Dr8"
     },
     {
-      "logKey": "1796242981494-0fd25",
-      "timestamp": "2026-12-02T20:23:01.494Z",
-      "fechaHora": "02/12/2026, 15:23:01",
-      "modulo": "cursos",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/cursos",
-      "mensaje": "Consulta de cursos completada (3 registros).",
-      "id": "s3BNYrzYWnM"
-    },
-    {
-      "logKey": "1796242982099-wy9hx",
-      "timestamp": "2026-12-02T20:23:02.099Z",
-      "fechaHora": "02/12/2026, 15:23:02",
-      "modulo": "matriculas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/matriculas",
-      "mensaje": "Consulta de matrículas completada (4 registros).",
-      "id": "kNrZ2JEz3wM"
-    },
-    {
-      "logKey": "1796242982764-ag2rz",
-      "timestamp": "2026-12-02T20:23:02.764Z",
-      "fechaHora": "02/12/2026, 15:23:02",
-      "modulo": "cursos",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/cursos",
-      "mensaje": "Consulta de cursos completada (3 registros).",
-      "id": "hORardFc3mA"
-    },
-    {
-      "logKey": "1796242987358-cqpgl",
-      "timestamp": "2026-12-02T20:23:07.358Z",
-      "fechaHora": "02/12/2026, 15:23:07",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "0LcPwsUc1_U"
-    },
-    {
-      "logKey": "1796242989821-ihgw3",
-      "timestamp": "2026-12-02T20:23:09.821Z",
-      "fechaHora": "02/12/2026, 15:23:09",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (19 registros en 6 módulos).",
-      "id": "M0EqcVj21Js"
-    },
-    {
-      "logKey": "1796243171896-hhq71",
-      "timestamp": "2026-12-02T20:26:11.896Z",
-      "fechaHora": "02/12/2026, 15:26:11",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (19 registros en 6 módulos).",
-      "id": "1LOlH-L9-IM"
-    },
-    {
-      "logKey": "1796243173477-rqeza",
-      "timestamp": "2026-12-02T20:26:13.477Z",
-      "fechaHora": "02/12/2026, 15:26:13",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "u1E70OBrlfE"
-    },
-    {
-      "logKey": "1796243180033-df6ac",
-      "timestamp": "2026-12-02T20:26:20.033Z",
-      "fechaHora": "02/12/2026, 15:26:20",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "BPyPuTcLOgo"
-    },
-    {
-      "logKey": "1796243207305-rlfx5",
-      "timestamp": "2026-12-02T20:26:47.305Z",
-      "fechaHora": "02/12/2026, 15:26:47",
+      "logKey": "1796841560621-qz6ug",
+      "timestamp": "2026-12-09T18:39:20.621Z",
+      "fechaHora": "09/12/2026, 13:39:20",
       "modulo": "aprendices",
       "metodo": "GET",
       "status": 200,
       "statusText": "200 OK",
       "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "vVfrQKFNCJY"
+      "mensaje": "Consulta de aprendices completada (35 registros).",
+      "id": "-7C5zUx1vm0"
     },
     {
-      "logKey": "1796243219042-gmadw",
-      "timestamp": "2026-12-02T20:26:59.042Z",
-      "fechaHora": "02/12/2026, 15:26:59",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/1",
-      "mensaje": "Registro de aprendiz #1 cargado para edición.",
-      "id": "qgm8o0VWwb0"
-    },
-    {
-      "logKey": "1796243283565-p2yae",
-      "timestamp": "2026-12-02T20:28:03.565Z",
-      "fechaHora": "02/12/2026, 15:28:03",
-      "modulo": "aprendices",
-      "metodo": "PATCH",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/1",
-      "mensaje": "Registro de aprendiz #1 actualizado correctamente.",
-      "id": "VUl5oyqFtaM"
-    },
-    {
-      "logKey": "1796243287736-c10hg",
-      "timestamp": "2026-12-02T20:28:07.736Z",
-      "fechaHora": "02/12/2026, 15:28:07",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/1",
-      "mensaje": "Registro de aprendiz #1 cargado para edición.",
-      "id": "kX4zrFT1ATM"
-    },
-    {
-      "logKey": "1796243310122-6os9n",
-      "timestamp": "2026-12-02T20:28:30.122Z",
-      "fechaHora": "02/12/2026, 15:28:30",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/1",
-      "mensaje": "Registro de aprendiz #1 cargado para edición.",
-      "id": "gsRkxlMQz54"
-    },
-    {
-      "logKey": "1796243730311-vc7jj",
-      "timestamp": "2026-12-02T20:35:30.311Z",
-      "fechaHora": "02/12/2026, 15:35:30",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (19 registros en 6 módulos).",
-      "id": "91DW0Ky9uNU"
-    },
-    {
-      "logKey": "1796243732745-4o734",
-      "timestamp": "2026-12-02T20:35:32.745Z",
-      "fechaHora": "02/12/2026, 15:35:32",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (19 registros en 6 módulos).",
-      "id": "PUvqdgOVxwg"
-    },
-    {
-      "logKey": "1796243806060-pmdu4",
-      "timestamp": "2026-12-02T20:36:46.060Z",
-      "fechaHora": "02/12/2026, 15:36:46",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "iDXOY3wuWo8"
-    },
-    {
-      "logKey": "1796243860130-nc4l5",
-      "timestamp": "2026-12-02T20:37:40.130Z",
-      "fechaHora": "02/12/2026, 15:37:40",
-      "modulo": "aprendices",
-      "metodo": "POST",
-      "status": 201,
-      "statusText": "201 Created",
-      "endpoint": "/aprendices",
-      "mensaje": "Nuevo aprendiz registrado correctamente (ID: dKUqrlEMahA).",
-      "id": "FeP7gLDYMvY"
-    },
-    {
-      "logKey": "1796243945179-0ma4z",
-      "timestamp": "2026-12-02T20:39:05.179Z",
-      "fechaHora": "02/12/2026, 15:39:05",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/dKUqrlEMahA",
-      "mensaje": "Registro de aprendiz #dKUqrlEMahA cargado para edición.",
-      "id": "tJO4tzdkVdA"
-    },
-    {
-      "logKey": "1796243956879-w2kmq",
-      "timestamp": "2026-12-02T20:39:16.879Z",
-      "fechaHora": "02/12/2026, 15:39:16",
-      "modulo": "aprendices",
-      "metodo": "PATCH",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/dKUqrlEMahA",
-      "mensaje": "Registro de aprendiz #dKUqrlEMahA actualizado correctamente.",
-      "id": "uPN-pD-fYKo"
-    },
-    {
-      "logKey": "1796244034953-1yans",
-      "timestamp": "2026-12-02T20:40:34.953Z",
-      "fechaHora": "02/12/2026, 15:40:34",
-      "modulo": "aprendices",
-      "metodo": "DELETE",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/qySW7l3K0S8",
-      "mensaje": "Registro de aprendiz #qySW7l3K0S8 eliminado correctamente.",
-      "id": "RKHq1rNteQs"
-    },
-    {
-      "logKey": "1796244082982-q5keq",
-      "timestamp": "2026-12-02T20:41:22.982Z",
-      "fechaHora": "02/12/2026, 15:41:22",
+      "logKey": "1796841734868-g7otl",
+      "timestamp": "2026-12-09T18:42:14.868Z",
+      "fechaHora": "09/12/2026, 13:42:14",
       "modulo": "aprendices",
       "metodo": "GET",
       "status": 404,
       "statusText": "404 Not Found",
       "endpoint": "/aprendices/recurso-inexistente-404",
       "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "x1Svew2cXlY"
+      "id": "vwHkGUN39_o"
     },
     {
-      "logKey": "1796247902716-7c7z1",
-      "timestamp": "2026-12-02T21:45:02.716Z",
-      "fechaHora": "02/12/2026, 16:45:02",
+      "logKey": "1796841737341-gg5qk",
+      "timestamp": "2026-12-09T18:42:17.341Z",
+      "fechaHora": "09/12/2026, 13:42:17",
+      "modulo": "aprendices",
+      "metodo": "GET",
+      "status": 200,
+      "statusText": "200 OK",
+      "endpoint": "/aprendices",
+      "mensaje": "Consulta de aprendices completada (35 registros).",
+      "id": "WkHNPjrwGAw"
+    },
+    {
+      "logKey": "1796841757859-57m91",
+      "timestamp": "2026-12-09T18:42:37.859Z",
+      "fechaHora": "09/12/2026, 13:42:37",
       "modulo": "dashboard",
       "metodo": "GET",
       "status": 200,
       "statusText": "200 OK",
       "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (19 registros en 6 módulos).",
-      "id": "SJNgTbcsWz0"
-    },
-    {
-      "logKey": "1796247906342-oya7x",
-      "timestamp": "2026-12-02T21:45:06.342Z",
-      "fechaHora": "02/12/2026, 16:45:06",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "BKLfZQCnwK8"
-    },
-    {
-      "logKey": "1796247909493-pz02f",
-      "timestamp": "2026-12-02T21:45:09.493Z",
-      "fechaHora": "02/12/2026, 16:45:09",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "copYHgoFxB0"
-    },
-    {
-      "logKey": "1796247977480-i9ren",
-      "timestamp": "2026-12-02T21:46:17.480Z",
-      "fechaHora": "02/12/2026, 16:46:17",
-      "modulo": "programas",
-      "metodo": "POST",
-      "status": 201,
-      "statusText": "201 Created",
-      "endpoint": "/programas",
-      "mensaje": "Nuevo programa registrado correctamente (ID: spPGj-f2ArM).",
-      "id": "7Ax6QGe0MZA"
-    },
-    {
-      "logKey": "1796247984367-ax047",
-      "timestamp": "2026-12-02T21:46:24.367Z",
-      "fechaHora": "02/12/2026, 16:46:24",
-      "modulo": "programas",
-      "metodo": "DELETE",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas/spPGj-f2ArM",
-      "mensaje": "Registro de programa #spPGj-f2ArM eliminado correctamente.",
-      "id": "2Hqmw4QelHE"
-    },
-    {
-      "logKey": "1796249256964-23cza",
-      "timestamp": "2026-12-02T22:07:36.964Z",
-      "fechaHora": "02/12/2026, 17:07:36",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (19 registros en 6 módulos).",
-      "id": "kb3S7BjCywg"
-    },
-    {
-      "logKey": "1796249260347-m50bm",
-      "timestamp": "2026-12-02T22:07:40.347Z",
-      "fechaHora": "02/12/2026, 17:07:40",
-      "modulo": "matriculas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/matriculas",
-      "mensaje": "Consulta de matrículas completada (4 registros).",
-      "id": "qYoYqaFavS4"
-    },
-    {
-      "logKey": "1796249314130-gpnhx",
-      "timestamp": "2026-12-02T22:08:34.130Z",
-      "fechaHora": "02/12/2026, 17:08:34",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "wEqvhkzZdmA"
-    },
-    {
-      "logKey": "1796249315997-ztxk1",
-      "timestamp": "2026-12-02T22:08:35.997Z",
-      "fechaHora": "02/12/2026, 17:08:35",
-      "modulo": "matriculas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/matriculas",
-      "mensaje": "Consulta de matrículas completada (4 registros).",
-      "id": "Ce5O2W4QN5w"
-    },
-    {
-      "logKey": "1796249321774-84bsv",
-      "timestamp": "2026-12-02T22:08:41.774Z",
-      "fechaHora": "02/12/2026, 17:08:41",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "FiLUu5WylWA"
-    },
-    {
-      "logKey": "1796249341448-gj40f",
-      "timestamp": "2026-12-02T22:09:01.448Z",
-      "fechaHora": "02/12/2026, 17:09:01",
-      "modulo": "matriculas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/matriculas",
-      "mensaje": "Consulta de matrículas completada (4 registros).",
-      "id": "zyw_UaKr2yk"
-    },
-    {
-      "logKey": "1796249515999-6sx32",
-      "timestamp": "2026-12-02T22:11:55.999Z",
-      "fechaHora": "02/12/2026, 17:11:55",
-      "modulo": "calificaciones",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/calificaciones",
-      "mensaje": "Consulta de calificaciones completada (3 registros).",
-      "id": "o_KT45Bdcro"
-    },
-    {
-      "logKey": "1796249519147-uyawh",
-      "timestamp": "2026-12-02T22:11:59.147Z",
-      "fechaHora": "02/12/2026, 17:11:59",
-      "modulo": "matriculas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/matriculas",
-      "mensaje": "Consulta de matrículas completada (4 registros).",
-      "id": "cON0bOS_mHk"
-    },
-    {
-      "logKey": "1796249524557-hb3gu",
-      "timestamp": "2026-12-02T22:12:04.557Z",
-      "fechaHora": "02/12/2026, 17:12:04",
-      "modulo": "cursos",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/cursos",
-      "mensaje": "Consulta de cursos completada (3 registros).",
-      "id": "oihn72SXFSg"
-    },
-    {
-      "logKey": "1796249528367-oruzn",
-      "timestamp": "2026-12-02T22:12:08.367Z",
-      "fechaHora": "02/12/2026, 17:12:08",
-      "modulo": "instructores",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/instructores",
-      "mensaje": "Consulta de instructores completada (1 registro).",
-      "id": "lM56Ot5BOas"
-    },
-    {
-      "logKey": "1796249533882-ha8dk",
-      "timestamp": "2026-12-02T22:12:13.882Z",
-      "fechaHora": "02/12/2026, 17:12:13",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "hzVI0z2utG0"
-    },
-    {
-      "logKey": "1796249647821-5vmtx",
-      "timestamp": "2026-12-02T22:14:07.821Z",
-      "fechaHora": "02/12/2026, 17:14:07",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "OjUZ1TCI7Ik"
-    },
-    {
-      "logKey": "1796249655722-bi6by",
-      "timestamp": "2026-12-02T22:14:15.722Z",
-      "fechaHora": "02/12/2026, 17:14:15",
-      "modulo": "matriculas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/matriculas",
-      "mensaje": "Consulta de matrículas completada (4 registros).",
-      "id": "1Z1AG8mrgAY"
-    },
-    {
-      "logKey": "1796249656629-s442l",
-      "timestamp": "2026-12-02T22:14:16.629Z",
-      "fechaHora": "02/12/2026, 17:14:16",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (4 registros).",
-      "id": "jbkDV0YSS4k"
-    },
-    {
-      "logKey": "1796249660942-ssinn",
-      "timestamp": "2026-12-02T22:14:20.942Z",
-      "fechaHora": "02/12/2026, 17:14:20",
-      "modulo": "aprendices",
-      "metodo": "DELETE",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/dKUqrlEMahA",
-      "mensaje": "Registro de aprendiz #dKUqrlEMahA eliminado correctamente.",
-      "id": "2O38pTvmQ34"
-    },
-    {
-      "logKey": "1796249665426-vg4k6",
-      "timestamp": "2026-12-02T22:14:25.426Z",
-      "fechaHora": "02/12/2026, 17:14:25",
-      "modulo": "matriculas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/matriculas",
-      "mensaje": "Consulta de matrículas completada (4 registros).",
-      "id": "GtYLrcm8eYQ"
-    },
-    {
-      "logKey": "1796249667754-gcvoh",
-      "timestamp": "2026-12-02T22:14:27.754Z",
-      "fechaHora": "02/12/2026, 17:14:27",
-      "modulo": "matriculas",
-      "metodo": "DELETE",
-      "status": 409,
-      "statusText": "409 Conflict",
-      "endpoint": "/matriculas/1",
-      "mensaje": "No se puede eliminar la matrícula #1 porque tiene 1 calificación(es) registrada(s).",
-      "id": "T8l6VX9z0gI"
-    },
-    {
-      "logKey": "1796250161052-g47ny",
-      "timestamp": "2026-12-02T22:22:41.052Z",
-      "fechaHora": "02/12/2026, 17:22:41",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "NraaJJg92Jk"
-    },
-    {
-      "logKey": "1796250161781-dml3j",
-      "timestamp": "2026-12-02T22:22:41.781Z",
-      "fechaHora": "02/12/2026, 17:22:41",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "-eZuSjyMScU"
-    },
-    {
-      "logKey": "1796837650031-ah114",
-      "timestamp": "2026-12-09T17:34:10.031Z",
-      "fechaHora": "09/12/2026, 12:34:10",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "Q7YGBg8Mlsk"
-    },
-    {
-      "logKey": "1796837656973-zg544",
-      "timestamp": "2026-12-09T17:34:16.973Z",
-      "fechaHora": "09/12/2026, 12:34:16",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "eNuFHnvnUP4"
-    },
-    {
-      "logKey": "1796837661295-a4g7n",
-      "timestamp": "2026-12-09T17:34:21.295Z",
-      "fechaHora": "09/12/2026, 12:34:21",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "nmOjDRBYueE"
-    },
-    {
-      "logKey": "1796837665753-gkp63",
-      "timestamp": "2026-12-09T17:34:25.753Z",
-      "fechaHora": "09/12/2026, 12:34:25",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/2",
-      "mensaje": "Registro de aprendiz #2 cargado para edición.",
-      "id": "21_mj6I-XhA"
-    },
-    {
-      "logKey": "1796837707131-m3l0p",
-      "timestamp": "2026-12-09T17:35:07.131Z",
-      "fechaHora": "09/12/2026, 12:35:07",
-      "modulo": "aprendices",
-      "metodo": "DELETE",
-      "status": 409,
-      "statusText": "409 Conflict",
-      "endpoint": "/aprendices/2",
-      "mensaje": "No se puede eliminar el aprendiz #2 porque tiene 1 matrícula(s) activa(s). Elimina primero sus matrículas asociadas.",
-      "id": "tGaG0OAD9a4"
-    },
-    {
-      "logKey": "1796837712907-fyqew",
-      "timestamp": "2026-12-09T17:35:12.907Z",
-      "fechaHora": "09/12/2026, 12:35:12",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/aprendices/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "EEEPUi9baLo"
-    },
-    {
-      "logKey": "1796837716604-2a12d",
-      "timestamp": "2026-12-09T17:35:16.604Z",
-      "fechaHora": "09/12/2026, 12:35:16",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/aprendices/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "k_ZNEkaWfdk"
-    },
-    {
-      "logKey": "1796837721192-vtryp",
-      "timestamp": "2026-12-09T17:35:21.192Z",
-      "fechaHora": "09/12/2026, 12:35:21",
-      "modulo": "instructores",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/instructores",
-      "mensaje": "Consulta de instructores completada (1 registro).",
-      "id": "1Pz-kbtZy1I"
-    },
-    {
-      "logKey": "1796837724579-fm66n",
-      "timestamp": "2026-12-09T17:35:24.579Z",
-      "fechaHora": "09/12/2026, 12:35:24",
-      "modulo": "instructores",
-      "metodo": "DELETE",
-      "status": 409,
-      "statusText": "409 Conflict",
-      "endpoint": "/instructores/1",
-      "mensaje": "No se puede eliminar el instructor #1 porque tiene 2 curso(s) asignado(s). Reasigna o elimina primero esos cursos.",
-      "id": "dD7gfw9uPt8"
-    },
-    {
-      "logKey": "1796837730847-qsca1",
-      "timestamp": "2026-12-09T17:35:30.847Z",
-      "fechaHora": "09/12/2026, 12:35:30",
-      "modulo": "matriculas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/matriculas",
-      "mensaje": "Consulta de matrículas completada (4 registros).",
-      "id": "WRrAsqUiFhI"
-    },
-    {
-      "logKey": "1796837731358-2xbaa",
-      "timestamp": "2026-12-09T17:35:31.358Z",
-      "fechaHora": "09/12/2026, 12:35:31",
-      "modulo": "cursos",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/cursos",
-      "mensaje": "Consulta de cursos completada (3 registros).",
-      "id": "hiYIarxBRr0"
-    },
-    {
-      "logKey": "1796837733978-4bpzl",
-      "timestamp": "2026-12-09T17:35:33.978Z",
-      "fechaHora": "09/12/2026, 12:35:33",
-      "modulo": "cursos",
-      "metodo": "DELETE",
-      "status": 409,
-      "statusText": "409 Conflict",
-      "endpoint": "/cursos/2",
-      "mensaje": "No se puede eliminar el curso #2 porque tiene 1 matrícula(s) asociada(s).",
-      "id": "R9bYNBUvYWo"
-    },
-    {
-      "logKey": "1796837737757-auda6",
-      "timestamp": "2026-12-09T17:35:37.757Z",
-      "fechaHora": "09/12/2026, 12:35:37",
-      "modulo": "matriculas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/matriculas",
-      "mensaje": "Consulta de matrículas completada (4 registros).",
-      "id": "h0ocaGw-Ajk"
-    },
-    {
-      "logKey": "1796837741118-qxb6q",
-      "timestamp": "2026-12-09T17:35:41.118Z",
-      "fechaHora": "09/12/2026, 12:35:41",
-      "modulo": "calificaciones",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/calificaciones",
-      "mensaje": "Consulta de calificaciones completada (3 registros).",
-      "id": "3TCfOktUK3o"
-    },
-    {
-      "logKey": "1796837913802-7gqdf",
-      "timestamp": "2026-12-09T17:38:33.802Z",
-      "fechaHora": "09/12/2026, 12:38:33",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "hWHLILZC1M0"
-    },
-    {
-      "logKey": "1796837919500-8iwoc",
-      "timestamp": "2026-12-09T17:38:39.500Z",
-      "fechaHora": "09/12/2026, 12:38:39",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/3",
-      "mensaje": "Registro de aprendiz #3 cargado para edición.",
-      "id": "MTh5hUU9P7k"
-    },
-    {
-      "logKey": "1796838106206-35a06",
-      "timestamp": "2026-12-09T17:41:46.206Z",
-      "fechaHora": "09/12/2026, 12:41:46",
-      "modulo": "aprendices",
-      "metodo": "PATCH",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/3",
-      "mensaje": "Registro de aprendiz #3 actualizado correctamente.",
-      "id": "f2t98TuMP1s"
-    },
-    {
-      "logKey": "1796838112097-4nksc",
-      "timestamp": "2026-12-09T17:41:52.097Z",
-      "fechaHora": "09/12/2026, 12:41:52",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/3",
-      "mensaje": "Registro de aprendiz #3 cargado para edición.",
-      "id": "EDTNhAZacmo"
-    },
-    {
-      "logKey": "1796838153291-2au0t",
-      "timestamp": "2026-12-09T17:42:33.291Z",
-      "fechaHora": "09/12/2026, 12:42:33",
-      "modulo": "aprendices",
-      "metodo": "PATCH",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/3",
-      "mensaje": "Registro de aprendiz #3 actualizado correctamente.",
-      "id": "HR8YEKibEp4"
-    },
-    {
-      "logKey": "1796838812584-zdz0k",
-      "timestamp": "2026-12-09T17:53:32.584Z",
-      "fechaHora": "09/12/2026, 12:53:32",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/aprendices/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "I5SH11Z_-MA"
-    },
-    {
-      "logKey": "1796839941604-j89la",
-      "timestamp": "2026-12-09T18:12:21.604Z",
-      "fechaHora": "09/12/2026, 13:12:21",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "4M6o4-kfhG4"
-    },
-    {
-      "logKey": "1796839971847-m0jvb",
-      "timestamp": "2026-12-09T18:12:51.847Z",
-      "fechaHora": "09/12/2026, 13:12:51",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "CbXOS4YJHHs"
-    },
-    {
-      "logKey": "1796840018485-p2sc2",
-      "timestamp": "2026-12-09T18:13:38.485Z",
-      "fechaHora": "09/12/2026, 13:13:38",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "yb8IUSNTmC4"
-    },
-    {
-      "logKey": "1796840238108-zxl9d",
-      "timestamp": "2026-12-09T18:17:18.108Z",
-      "fechaHora": "09/12/2026, 13:17:18",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "0FMijVjnp6g"
-    },
-    {
-      "logKey": "1796840245279-6pxb9",
-      "timestamp": "2026-12-09T18:17:25.279Z",
-      "fechaHora": "09/12/2026, 13:17:25",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "fuPCxJdwWRU"
-    },
-    {
-      "logKey": "1796840248168-8ogbl",
-      "timestamp": "2026-12-09T18:17:28.168Z",
-      "fechaHora": "09/12/2026, 13:17:28",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "ByupLLjgZJ4"
-    },
-    {
-      "logKey": "1796840252955-e3k50",
-      "timestamp": "2026-12-09T18:17:32.955Z",
-      "fechaHora": "09/12/2026, 13:17:32",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "hRkChHvOem4"
-    },
-    {
-      "logKey": "1796840577104-qfbaq",
-      "timestamp": "2026-12-09T18:22:57.104Z",
-      "fechaHora": "09/12/2026, 13:22:57",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "_06aiWCGZC4"
-    },
-    {
-      "logKey": "1796840745432-pp92a",
-      "timestamp": "2026-12-09T18:25:45.432Z",
-      "fechaHora": "09/12/2026, 13:25:45",
-      "modulo": "instructores",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/instructores",
-      "mensaje": "Consulta de instructores completada (1 registro).",
-      "id": "h8XF63MlI8Q"
-    },
-    {
-      "logKey": "1796840747522-2btsw",
-      "timestamp": "2026-12-09T18:25:47.522Z",
-      "fechaHora": "09/12/2026, 13:25:47",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "K-qpRd6SRnM"
-    },
-    {
-      "logKey": "1796840758905-wuo4d",
-      "timestamp": "2026-12-09T18:25:58.905Z",
-      "fechaHora": "09/12/2026, 13:25:58",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "nTI-ZtFOins"
-    },
-    {
-      "logKey": "1796840760137-26xie",
-      "timestamp": "2026-12-09T18:26:00.137Z",
-      "fechaHora": "09/12/2026, 13:26:00",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "Emd_XlnAUQ0"
-    },
-    {
-      "logKey": "1796840770423-8e0vw",
-      "timestamp": "2026-12-09T18:26:10.423Z",
-      "fechaHora": "09/12/2026, 13:26:10",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "naVrbxwweAk"
-    },
-    {
-      "logKey": "1796840775827-nvwi9",
-      "timestamp": "2026-12-09T18:26:15.827Z",
-      "fechaHora": "09/12/2026, 13:26:15",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "Civ-nS4V3gI"
-    },
-    {
-      "logKey": "1796840778526-jl18w",
-      "timestamp": "2026-12-09T18:26:18.526Z",
-      "fechaHora": "09/12/2026, 13:26:18",
-      "modulo": "aprendices",
-      "metodo": "DELETE",
-      "status": 409,
-      "statusText": "409 Conflict",
-      "endpoint": "/aprendices/1",
-      "mensaje": "No se puede eliminar el aprendiz #1 porque tiene 2 matrícula(s) activa(s). Elimina primero sus matrículas asociadas.",
-      "id": "f0tGWReHOck"
-    },
-    {
-      "logKey": "1796840785391-6j00c",
-      "timestamp": "2026-12-09T18:26:25.391Z",
-      "fechaHora": "09/12/2026, 13:26:25",
-      "modulo": "calificaciones",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/calificaciones",
-      "mensaje": "Consulta de calificaciones completada (3 registros).",
-      "id": "ra511v24bWU"
-    },
-    {
-      "logKey": "1796840912153-3y9fj",
-      "timestamp": "2026-12-09T18:28:32.153Z",
-      "fechaHora": "09/12/2026, 13:28:32",
-      "modulo": "calificaciones",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/calificaciones",
-      "mensaje": "Consulta de calificaciones completada (3 registros).",
-      "id": "qYooZdOYPTg"
-    },
-    {
-      "logKey": "1796840918156-fiquu",
-      "timestamp": "2026-12-09T18:28:38.156Z",
-      "fechaHora": "09/12/2026, 13:28:38",
-      "modulo": "calificaciones",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/calificaciones",
-      "mensaje": "Consulta de calificaciones completada (3 registros).",
-      "id": "vozpdtEwsGE"
-    },
-    {
-      "logKey": "1796840923263-0kecd",
-      "timestamp": "2026-12-09T18:28:43.263Z",
-      "fechaHora": "09/12/2026, 13:28:43",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "0YAvk7jiLQI"
-    },
-    {
-      "logKey": "1796840923818-xe78b",
-      "timestamp": "2026-12-09T18:28:43.818Z",
-      "fechaHora": "09/12/2026, 13:28:43",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "HmUVOyZIz2c"
-    },
-    {
-      "logKey": "1796840927334-e13gz",
-      "timestamp": "2026-12-09T18:28:47.334Z",
-      "fechaHora": "09/12/2026, 13:28:47",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "LkVoiHKB6wU"
-    },
-    {
-      "logKey": "1796840929143-63o70",
-      "timestamp": "2026-12-09T18:28:49.143Z",
-      "fechaHora": "09/12/2026, 13:28:49",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "UflTRH2sty8"
-    },
-    {
-      "logKey": "1796841029591-srgsq",
-      "timestamp": "2026-12-09T18:30:29.591Z",
-      "fechaHora": "09/12/2026, 13:30:29",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "TEEyaI0o10U"
-    },
-    {
-      "logKey": "1796841043277-axxng",
-      "timestamp": "2026-12-09T18:30:43.277Z",
-      "fechaHora": "09/12/2026, 13:30:43",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "NYV0PcGeJEY"
-    },
-    {
-      "logKey": "1796841048087-2ppy6",
-      "timestamp": "2026-12-09T18:30:48.087Z",
-      "fechaHora": "09/12/2026, 13:30:48",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "Odsvm9zCA-Q"
-    },
-    {
-      "logKey": "1796841050521-6vu97",
-      "timestamp": "2026-12-09T18:30:50.521Z",
-      "fechaHora": "09/12/2026, 13:30:50",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "PNE67nf1KX0"
-    },
-    {
-      "logKey": "1796841054261-wi16k",
-      "timestamp": "2026-12-09T18:30:54.261Z",
-      "fechaHora": "09/12/2026, 13:30:54",
-      "modulo": "instructores",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/instructores",
-      "mensaje": "Consulta de instructores completada (1 registro).",
-      "id": "HVlMno-cyOI"
-    },
-    {
-      "logKey": "1796841055380-8w4sa",
-      "timestamp": "2026-12-09T18:30:55.380Z",
-      "fechaHora": "09/12/2026, 13:30:55",
-      "modulo": "calificaciones",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/calificaciones",
-      "mensaje": "Consulta de calificaciones completada (3 registros).",
-      "id": "Q3rqHKbP1zk"
-    },
-    {
-      "logKey": "1796841062733-fl7vo",
-      "timestamp": "2026-12-09T18:31:02.733Z",
-      "fechaHora": "09/12/2026, 13:31:02",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "mYX1RFL6W48"
-    },
-    {
-      "logKey": "1796841064381-tw7gl",
-      "timestamp": "2026-12-09T18:31:04.381Z",
-      "fechaHora": "09/12/2026, 13:31:04",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "kQXYihxvnng"
-    },
-    {
-      "logKey": "1796841066779-rk2ka",
-      "timestamp": "2026-12-09T18:31:06.779Z",
-      "fechaHora": "09/12/2026, 13:31:06",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices",
-      "mensaje": "Consulta de aprendices completada (3 registros).",
-      "id": "Pq96Ms0GFp0"
-    },
-    {
-      "logKey": "1796841069127-9x3d1",
-      "timestamp": "2026-12-09T18:31:09.127Z",
-      "fechaHora": "09/12/2026, 13:31:09",
-      "modulo": "aprendices",
-      "metodo": "DELETE",
-      "status": 409,
-      "statusText": "409 Conflict",
-      "endpoint": "/aprendices/1",
-      "mensaje": "No se puede eliminar el aprendiz #1 porque tiene 2 matrícula(s) activa(s). Elimina primero sus matrículas asociadas.",
-      "id": "3spDIGfY4Dk"
-    },
-    {
-      "logKey": "1796841081414-8oncb",
-      "timestamp": "2026-12-09T18:31:21.414Z",
-      "fechaHora": "09/12/2026, 13:31:21",
-      "modulo": "aprendices",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/1",
-      "mensaje": "Registro de aprendiz #1 cargado para edición.",
-      "id": "M7Kk_gPtPCY"
-    },
-    {
-      "logKey": "1796841090381-jbzoy",
-      "timestamp": "2026-12-09T18:31:30.381Z",
-      "fechaHora": "09/12/2026, 13:31:30",
-      "modulo": "aprendices",
-      "metodo": "PATCH",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/aprendices/1",
-      "mensaje": "Registro de aprendiz #1 actualizado correctamente.",
-      "id": "KVEQ3SN6J-0"
-    },
-    {
-      "logKey": "1796841111023-mcpze",
-      "timestamp": "2026-12-09T18:31:51.023Z",
-      "fechaHora": "09/12/2026, 13:31:51",
-      "modulo": "instructores",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/instructores",
-      "mensaje": "Consulta de instructores completada (1 registro).",
-      "id": "yIB1sBtokXA"
-    },
-    {
-      "logKey": "1796841159733-tpfn2",
-      "timestamp": "2026-12-09T18:32:39.733Z",
-      "fechaHora": "09/12/2026, 13:32:39",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "XI_q-F2PSPs"
-    },
-    {
-      "logKey": "1796841167944-a4y11",
-      "timestamp": "2026-12-09T18:32:47.944Z",
-      "fechaHora": "09/12/2026, 13:32:47",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "VpCrUBVF27Y"
-    },
-    {
-      "logKey": "1796841170635-llgwb",
-      "timestamp": "2026-12-09T18:32:50.635Z",
-      "fechaHora": "09/12/2026, 13:32:50",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "w10BbW_fUDY"
-    },
-    {
-      "logKey": "1796841174815-nxl9x",
-      "timestamp": "2026-12-09T18:32:54.815Z",
-      "fechaHora": "09/12/2026, 13:32:54",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "GY-wKI35uag"
-    },
-    {
-      "logKey": "1796841176958-22p3q",
-      "timestamp": "2026-12-09T18:32:56.958Z",
-      "fechaHora": "09/12/2026, 13:32:56",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "ijcLfyz4x_Y"
-    },
-    {
-      "logKey": "1796841177678-zb2wk",
-      "timestamp": "2026-12-09T18:32:57.678Z",
-      "fechaHora": "09/12/2026, 13:32:57",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "Twh8YHsYvzc"
-    },
-    {
-      "logKey": "1796841177862-50ee3",
-      "timestamp": "2026-12-09T18:32:57.862Z",
-      "fechaHora": "09/12/2026, 13:32:57",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "KUPzQmmDW5Y"
-    },
-    {
-      "logKey": "1796841180101-5fbjp",
-      "timestamp": "2026-12-09T18:33:00.101Z",
-      "fechaHora": "09/12/2026, 13:33:00",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "j8xVWB9ITc4"
-    },
-    {
-      "logKey": "1796841183558-3p3o4",
-      "timestamp": "2026-12-09T18:33:03.558Z",
-      "fechaHora": "09/12/2026, 13:33:03",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "DN2Xt-tqzPc"
-    },
-    {
-      "logKey": "1796841184085-rasob",
-      "timestamp": "2026-12-09T18:33:04.085Z",
-      "fechaHora": "09/12/2026, 13:33:04",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "oAdza3hMrAk"
-    },
-    {
-      "logKey": "1796841184578-cx3p3",
-      "timestamp": "2026-12-09T18:33:04.578Z",
-      "fechaHora": "09/12/2026, 13:33:04",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "BYhuJRx8t0Y"
-    },
-    {
-      "logKey": "1796841185438-ye7jk",
-      "timestamp": "2026-12-09T18:33:05.438Z",
-      "fechaHora": "09/12/2026, 13:33:05",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "2OI2S_9ivy4"
-    },
-    {
-      "logKey": "1796841188529-6ltb1",
-      "timestamp": "2026-12-09T18:33:08.529Z",
-      "fechaHora": "09/12/2026, 13:33:08",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "vPK3o5wIE9I"
-    },
-    {
-      "logKey": "1796841188979-e0hle",
-      "timestamp": "2026-12-09T18:33:08.979Z",
-      "fechaHora": "09/12/2026, 13:33:08",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "KzXakxRM9xE"
-    },
-    {
-      "logKey": "1796841189395-95ykt",
-      "timestamp": "2026-12-09T18:33:09.395Z",
-      "fechaHora": "09/12/2026, 13:33:09",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "brDd893OQMk"
-    },
-    {
-      "logKey": "1796841190270-gv77p",
-      "timestamp": "2026-12-09T18:33:10.270Z",
-      "fechaHora": "09/12/2026, 13:33:10",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 404,
-      "statusText": "404 Not Found",
-      "endpoint": "/programas/recurso-inexistente-404",
-      "mensaje": "Simulación segura de error 404 Not Found: el recurso solicitado no existe.",
-      "id": "k2SLQ0P49Gw"
-    },
-    {
-      "logKey": "1796841293759-es022",
-      "timestamp": "2026-12-09T18:34:53.759Z",
-      "fechaHora": "09/12/2026, 13:34:53",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "XNDwsHw8W8w"
-    },
-    {
-      "logKey": "1796841299045-f6nxr",
-      "timestamp": "2026-12-09T18:34:59.045Z",
-      "fechaHora": "09/12/2026, 13:34:59",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "pALSh1Uzeq0"
-    },
-    {
-      "logKey": "1796841300512-6basr",
-      "timestamp": "2026-12-09T18:35:00.512Z",
-      "fechaHora": "09/12/2026, 13:35:00",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "w3GtXgR5pgc"
-    },
-    {
-      "logKey": "1796841301195-8bbml",
-      "timestamp": "2026-12-09T18:35:01.195Z",
-      "fechaHora": "09/12/2026, 13:35:01",
-      "modulo": "programas",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/programas",
-      "mensaje": "Consulta de programas completada (4 registros).",
-      "id": "vhxKCa8T7f0"
-    },
-    {
-      "logKey": "1796841301810-x9zn9",
-      "timestamp": "2026-12-09T18:35:01.810Z",
-      "fechaHora": "09/12/2026, 13:35:01",
-      "modulo": "dashboard",
-      "metodo": "GET",
-      "status": 200,
-      "statusText": "200 OK",
-      "endpoint": "/6 módulos",
-      "mensaje": "Consulta general completada (18 registros en 6 módulos).",
-      "id": "Z4tlPfFIbVU"
+      "mensaje": "Consulta general completada (210 registros en 6 módulos).",
+      "id": "BKXYXyDwed8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

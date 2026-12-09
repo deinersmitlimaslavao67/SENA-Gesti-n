@@ -10,13 +10,20 @@ const ICON_DELETE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 
 /**
  * Genera los botones de Editar y Eliminar para la última columna de cada fila.
+ * En escritorio muestra iconos compactos; en móvil muestra icono + texto táctil.
  */
 function renderActionButtons(id) {
   const safeId = escapeHtml(id);
   return `
     <div class="actions-cell">
-      <button type="button" class="btn-icon edit" data-action="edit" data-id="${safeId}" title="Editar registro">${ICON_EDIT}</button>
-      <button type="button" class="btn-icon delete" data-action="delete" data-id="${safeId}" title="Eliminar registro">${ICON_DELETE}</button>
+      <button type="button" class="btn-icon edit" data-action="edit" data-id="${safeId}" title="Editar registro" aria-label="Editar registro">
+        ${ICON_EDIT}
+        <span class="btn-icon-label">Editar</span>
+      </button>
+      <button type="button" class="btn-icon delete" data-action="delete" data-id="${safeId}" title="Eliminar registro" aria-label="Eliminar registro">
+        ${ICON_DELETE}
+        <span class="btn-icon-label">Eliminar</span>
+      </button>
     </div>
   `;
 }

@@ -111,9 +111,15 @@ async function initLogsPage() {
         `;
       })
       .join("");
+    if (typeof applyMobileTableLabels === "function") {
+      applyMobileTableLabels(tableBody);
+    }
   }
 
   async function refreshLogs() {
+    if (allLogs.length === 0 && typeof renderTableSkeleton === "function") {
+      renderTableSkeleton(tableBody, 6, 4);
+    }
     const { logs, serverOnline } = await activityLogger.loadAll();
     allLogs = logs;
     setApiStatus(serverOnline);

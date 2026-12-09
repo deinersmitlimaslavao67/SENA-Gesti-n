@@ -330,6 +330,7 @@ function showConfirmModal(title, message) {
       cancelBtn.removeEventListener("click", onCancel);
       confirmBtn.removeEventListener("click", onConfirm);
       backdrop.removeEventListener("click", onBackdrop);
+      document.removeEventListener("keydown", onKeyDown);
       resolve(result);
     };
 
@@ -340,10 +341,14 @@ function showConfirmModal(title, message) {
     const onBackdrop = (e) => {
       if (e.target === backdrop) cleanup(false);
     };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") cleanup(false);
+    };
 
     cancelBtn.addEventListener("click", onCancel);
     confirmBtn.addEventListener("click", onConfirm);
     backdrop.addEventListener("click", onBackdrop);
+    document.addEventListener("keydown", onKeyDown);
   });
 }
 
@@ -485,4 +490,156 @@ function mountSidebar(activeKey) {
     );
   }
   overlay.addEventListener("click", () => toggleSidebar(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sidebarEl.classList.contains("open")) {
+      toggleSidebar(false);
+    }
+  });
+
+  mountBackToTop();
+  initSmartTopbar();
+}
+
+/**
+ * Comportamiento inteligente del menú superior (.topbar fijo):
+ * - Ajusta automáticamente el padding superior de `.main-content` a la altura real del topbar.
+ * - Se oculta suavemente al deslizar hacia abajo.
+ * - Reaparece de inmediato en cualquier punto de la página con 1 solo desliz hacia arriba.
+ */
+function initSmartTopbar() {
+  const topbar = document.querySelector(".topbar");
+  const mainContent = document.querySelector(".main-content");
+  if (!topbar || topbar.dataset.smartInit === "true") return;
+  topbar.dataset.smartInit = "true";
+
+  const syncTopbarSpacer = () => {
+    if (mainContent) {
+      mainContent.style.paddingTop = `${topbar.offsetHeight}px`;
+    }
+  };
+
+  syncTopbarSpacer();
+  window.addEventListener("resize", syncTopbarSpacer, { passive: true });
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(syncTopbarSpacer).observe(topbar);
+  }
+
+  const getScrollTop = () =>
+    Math.max(
+      window.scrollY ||
+        window.pageYOffset ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop ||
+        0,
+      0,
+    );
+
+  let lastScrollY = getScrollTop();
+  let ticking = false;
+
+  const updateTopbar = () => {
+    const currentY = getScrollTop();
+    const delta = currentY - lastScrollY;
+    const sidebar = document.getElementById("sidebar");
+    const sidebarOpen = sidebar && sidebar.classList.contains("open");
+    const hideThreshold = Math.max(topbar.offsetHeight, 64);
+
+    if (currentY <= 16 || sidebarOpen) {
+      topbar.classList.remove("topbar-hidden");
+      topbar.classList.toggle("topbar-scrolled", currentY > 8);
+    } else if (delta > 4 && currentY > hideThreshold) {
+      topbar.classList.add("topbar-hidden");
+    } else if (delta < -1) {
+      topbar.classList.remove("topbar-hidden");
+      topbar.classList.add("topbar-scrolled");
+    }
+
+    lastScrollY = currentY;
+    ticking = false;
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateTopbar);
+      ticking = true;
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("scroll", onScroll, { passive: true });
+}
+
+/**
+ * Monta un botón flotante discreto "Volver arriba" para facilitar el scroll vertical.
+ */
+function mountBackToTop() {
+  if (document.getElementById("back-to-top-btn")) return;
+
+  const btn = document.createElement("button");
+  btn.id = "back-to-top-btn";
+  btn.type = "button";
+  btn.className = "back-to-top";
+  btn.title = "Volver arriba";
+  btn.setAttribute("aria-label", "Volver arriba");
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>`;
+  document.body.appendChild(btn);
+
+  const toggleVisibility = () => {
+    btn.classList.toggle("visible", window.scrollY > 260);
+  };
+
+  window.addEventListener("scroll", toggleVisibility, { passive: true });
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  toggleVisibility();
+}
+
+/**
+ * Asigna automáticamente `data-label` a cada celda <td> a partir de los <th>
+ * de la tabla, para que en vista móvil cada fila se muestre como una tarjeta
+ * limpia (etiqueta + valor) sin aplastar columnas ni usar scroll horizontal.
+ */
+function applyMobileTableLabels(tableBody) {
+  if (!tableBody) return;
+  const table = tableBody.closest("table");
+  if (!table) return;
+  const headers = Array.from(table.querySelectorAll("thead th")).map((th) =>
+    th.textContent.trim(),
+  );
+  if (headers.length === 0) return;
+
+  tableBody.querySelectorAll("tr").forEach((row) => {
+    const cells = row.querySelectorAll("td");
+    // Omite filas de estado vacío o skeleton que usan colspan
+    if (cells.length === 1 && cells[0].hasAttribute("colspan")) return;
+
+    cells.forEach((cell, idx) => {
+      if (headers[idx]) {
+        cell.setAttribute("data-label", headers[idx]);
+      }
+      if (cell.querySelector(".actions-cell")) {
+        cell.classList.add("td-actions");
+      }
+    });
+  });
+}
+
+/**
+ * Dibuja filas skeleton animadas mientras cargan los datos de una tabla.
+ */
+function renderTableSkeleton(tableBody, colCount = 5, rows = 4) {
+  if (!tableBody) return;
+  const skeletonRows = Array.from({ length: rows })
+    .map(
+      () => `
+      <tr class="skeleton-row">
+        <td colspan="${colCount}">
+          <div class="skeleton-line"></div>
+        </td>
+      </tr>
+    `,
+    )
+    .join("");
+  tableBody.innerHTML = skeletonRows;
 }

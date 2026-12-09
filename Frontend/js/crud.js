@@ -28,6 +28,107 @@ async function initEntityPage(entityName) {
   let relationsData = {};
   let editingId = null;
 
+  const newPrefix =
+    config.singular.endsWith("a") || config.singular.endsWith("ión")
+      ? "Nueva"
+      : "Nuevo";
+
+  // Convierte el #form-card en un modal desplegable para que no ocupe espacio fijo
+  // y la tabla pueda aprovechar el 100% del ancho disponible.
+  let formModalBackdrop = document.getElementById("form-modal-backdrop");
+  if (formCard && !formModalBackdrop) {
+    formModalBackdrop = document.createElement("div");
+    formModalBackdrop.id = "form-modal-backdrop";
+    formModalBackdrop.className = "form-modal-backdrop";
+    formModalBackdrop.setAttribute("role", "dialog");
+    formModalBackdrop.setAttribute("aria-modal", "true");
+    formModalBackdrop.appendChild(formCard);
+    document.body.appendChild(formModalBackdrop);
+
+    // Botón cerrar (X) en la cabecera del formulario
+    const cardHeader = formCard.querySelector(".card-header");
+    if (cardHeader && !cardHeader.querySelector("#close-form-modal-btn")) {
+      const headerRight = document.createElement("div");
+      headerRight.className = "form-header-actions";
+      const editBadge = cardHeader.querySelector(".edit-badge");
+      if (editBadge) headerRight.appendChild(editBadge);
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.id = "close-form-modal-btn";
+      closeBtn.className = "btn-close-modal";
+      closeBtn.title = "Cerrar formulario";
+      closeBtn.setAttribute("aria-label", "Cerrar formulario");
+      closeBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+      headerRight.appendChild(closeBtn);
+      cardHeader.appendChild(headerRight);
+    }
+  }
+
+  function openFormModal() {
+    if (!formModalBackdrop) return;
+    formModalBackdrop.classList.add("open");
+    document.body.classList.add("modal-open");
+    setTimeout(() => {
+      const firstInput = form.querySelector(
+        "input:not([type='hidden']):not([type='checkbox']), select, textarea",
+      );
+      if (firstInput) firstInput.focus();
+    }, 60);
+  }
+
+  function closeFormModal() {
+    if (!formModalBackdrop) return;
+    formModalBackdrop.classList.remove("open");
+    document.body.classList.remove("modal-open");
+  }
+
+  // Botón principal "+ Nuevo/Nueva <entidad>" en la barra superior
+  const topbarActions = document.querySelector(".topbar-actions");
+  if (topbarActions && !document.getElementById("open-create-form-btn")) {
+    const createBtn = document.createElement("button");
+    createBtn.type = "button";
+    createBtn.id = "open-create-form-btn";
+    createBtn.className = "btn btn-primary btn-create-trigger";
+    createBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>${newPrefix} ${config.singular}</span>
+    `;
+    createBtn.addEventListener("click", () => {
+      resetFormMode();
+      openFormModal();
+    });
+    topbarActions.appendChild(createBtn);
+  }
+
+  const closeModalBtn = document.getElementById("close-form-modal-btn");
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", () => {
+      closeFormModal();
+      resetFormMode();
+    });
+  }
+
+  if (formModalBackdrop) {
+    formModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === formModalBackdrop) {
+        closeFormModal();
+        resetFormMode();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.key === "Escape" &&
+      formModalBackdrop &&
+      formModalBackdrop.classList.contains("open")
+    ) {
+      closeFormModal();
+      resetFormMode();
+    }
+  });
+
   function resetFormMode() {
     editingId = null;
     form.reset();
@@ -35,9 +136,9 @@ async function initEntityPage(entityName) {
       refreshCharacterCounters(form);
     }
     if (formCard) formCard.classList.remove("editing");
-    if (formTitle) formTitle.textContent = `Nuevo ${config.singular}`;
+    if (formTitle) formTitle.textContent = `${newPrefix} ${config.singular}`;
     if (submitBtn) submitBtn.textContent = "Guardar registro";
-    if (cancelEditBtn) cancelEditBtn.style.display = "none";
+    if (cancelEditBtn) cancelEditBtn.style.display = "inline-flex";
   }
 
   function enterEditMode(item) {
@@ -51,7 +152,7 @@ async function initEntityPage(entityName) {
       formTitle.textContent = `Editar ${config.singular} #${item.id}`;
     if (submitBtn) submitBtn.textContent = "Actualizar cambios";
     if (cancelEditBtn) cancelEditBtn.style.display = "inline-flex";
-    form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    openFormModal();
   }
 
   function getFilteredRecords(rawQuery) {
@@ -102,9 +203,16 @@ async function initEntityPage(entityName) {
     tableBody.innerHTML = filtered
       .map((item) => `<tr>${config.renderRow(item, relationsData)}</tr>`)
       .join("");
+    if (typeof applyMobileTableLabels === "function") {
+      applyMobileTableLabels(tableBody);
+    }
   }
 
   async function loadData({ silent = false } = {}) {
+    if (!silent && records.length === 0 && typeof renderTableSkeleton === "function") {
+      const colCount = tableBody.closest("table").querySelectorAll("thead th").length;
+      renderTableSkeleton(tableBody, colCount, 4);
+    }
     try {
       const relPromises = (config.relations || []).map(async (relName) => {
         const relRes = await api.getAll(relName);
@@ -194,6 +302,7 @@ async function initEntityPage(entityName) {
           message: `Nuevo ${config.singular} registrado correctamente${createdId}.`,
         });
       }
+      closeFormModal();
       resetFormMode();
       await loadData({ silent: true });
     } catch (err) {
@@ -213,8 +322,12 @@ async function initEntityPage(entityName) {
 
   if (cancelEditBtn) {
     cancelEditBtn.addEventListener("click", () => {
+      const wasEditing = editingId !== null;
+      closeFormModal();
       resetFormMode();
-      showToast("Edición cancelada.", "info");
+      if (wasEditing) {
+        showToast("Edición cancelada.", "info");
+      }
     });
   }
 
